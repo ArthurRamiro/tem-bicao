@@ -622,7 +622,6 @@ BR1: Sobrinho, Afilhado, Neto, Enteado
 BR1: Casado, Solteiro, Viúvo, Divorciado
 BR1: Amigo de infância, Colega de sala, Colega de quarto
 BR1: Valentão, Nerd, Tímido, Popular
-BR1: Playboy, Patricinha, Roqueiro, Funkeiro, Hippie
 BR1: Torcedor, Jogador, Técnico, Comentarista
 BR1: Preguiçoso, Bagunceiro, Comilão, Dorminhoco
 BR1: Engraçado, Simpático, Carinhoso, Educado
