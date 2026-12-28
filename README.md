@@ -4,6 +4,34 @@ Jogo de palavras secretas para jogar em família/amigos, de 3 a 20 pessoas, com 
 
 As regras são inspiradas no jogo Undercover (Yanstar Studio). Nome, personagens, desenhos, textos, palavras e código são próprios.
 
+## Jogar no celular
+
+Abra este endereço no navegador do celular: **https://arthurramiro.github.io/tem-bicao/**
+
+Dá para jogar direto por ele. Se quiser o ícone do jogo na tela inicial, como um aplicativo, siga os passos do seu celular. Não precisa de App Store nem de Play Store.
+
+### Colocar na tela inicial do iPhone
+
+1. Abra o endereço do jogo no **Safari**.
+2. Toque em **Compartilhar** (o quadrado com a seta para cima). Se ele não aparecer, toque antes nos **três pontinhos (•••)**.
+3. Role a lista para baixo e toque em **Adicionar à Tela de Início**.
+4. Se aparecer a opção **Abrir como app web**, deixe ligada.
+5. Toque em **Adicionar**.
+
+### Colocar na tela inicial do Android
+
+1. Abra o endereço do jogo no **Chrome**.
+2. Toque nos **três pontinhos (⋮)**, no canto de cima.
+3. Toque em **Adicionar à tela inicial** (em alguns celulares aparece **Instalar app**).
+4. Se o Chrome perguntar, escolha **Instalar**.
+5. Confirme e procure o ícone do Tem Bicão! na tela inicial ou na lista de aplicativos.
+
+### Dicas
+
+- **Abriu dentro do WhatsApp ou do Instagram?** A opção pode não aparecer. Copie o endereço e abra no Safari ou no Chrome.
+- **Sem internet:** abra o jogo pelo ícone uma vez com internet. Depois disso ele funciona sem conexão.
+- **Atualizar:** abra o jogo com internet, espere uns 10 segundos, feche por completo e abra de novo.
+
 ## Arquivos
 
 | Arquivo | O que tem |
