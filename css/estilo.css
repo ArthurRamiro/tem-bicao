@@ -128,7 +128,6 @@ button.carta:nth-child(3n+1) { rotate: -1.500deg } button.carta:nth-child(3n) { 
 
 /* suspense: a luz cai, o rosto pulsa junto com o surdo e para na paradinha */
 .pontos { display: flex; gap: 5px; height: 22px; align-items: center } .pontos i { width: 11px; height: 11px; border-radius: 50%; background: var(--ouro) } .origens button[aria-pressed=false] .pontos i { background: rgba(255,255,255,.4) }
-.provar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px }
 .link:disabled { opacity: .45; cursor: default }
 body[data-tela=suspense] { --luz: #2b2b33; --meio: #101014; --base: #000 }
 .palco { flex: 1; border: 0; background: none; display: grid; justify-items: center; align-content: center; gap: 18px; position: relative }

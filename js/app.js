@@ -110,8 +110,7 @@ const TELAS = {
         ${S.proprias.length ? `<ul class="lista">${S.proprias.map((p, i) => `<li><span style="flex:1">${esc(p.join(" e "))}</span><button class="icone" data-a="tirarPropria" data-i="${i}" aria-label="Apagar">${ICONES.x}</button></li>`).join("")}</ul>` : ""}</div></details>
       ${S.mem.banidas.length ? `<details class="papel" data-d="ban" ${abertos.ban ? "open" : ""}><summary><h2>Palavras que ninguém conhece (${S.mem.banidas.length})</h2></summary>
         <div class="pilha"><p>Não saem mais no sorteio. Toque no X para trazer de volta.</p><ul class="lista">${S.mem.banidas.map((p, i) => `<li><span style="flex:1">${esc(p)}</span><button class="icone" data-a="perdoar" data-i="${i}" aria-label="Trazer de volta ${esc(p)}">${ICONES.x}</button></li>`).join("")}</ul></div></details>` : ""}
-      <section class="papel"><label class="opcao" style="padding:0"><span>Som e suspense<small>Efeitos nas cartas, na eliminação e no fim da partida.</small></span><input type="checkbox" data-m="som" ${S.som ? "checked" : ""}></label>
-        <div class="provar">${[["carta", "Carta"], ["suspense", "Suspense"], ["bicao", "Bicão"], ["para", "Paraquedista"], ["acertou", "Acertou"], ["errou", "Errou"], ["casa", "Da Casa"], ["tetra", "Casa venceu"], ["vilao", "Penetras venceram"], ["vixe", "Empate"], ["barraco", "Barraqueiro"], ["pave", "Tio do Pavê"]].map(([k, t]) => `<button class="ficha" data-a="ouvir" data-k="${k}">▶\uFE0E ${t}</button>`).join("")}</div></section>
+      <section class="papel"><label class="opcao" style="padding:0"><span>Som e suspense<small>Efeitos nas cartas, na eliminação e no fim da partida.</small></span><input type="checkbox" data-m="som" ${S.som ? "checked" : ""}></label></section>
       <div class="pe">${podeSortear() ? "" : `<p class="centro">Marque pelo menos uma origem, um nível e uma categoria.</p>`}${botao("comecar", "Sortear palavras", "", podeSortear() ? "" : "disabled")}</div>`;
   },
 
@@ -279,7 +278,6 @@ const ACOES = {
   menos(b) { const q = { ...qtdAtual() }; q[b.dataset.p]--; S.qtd = q; ir("montar", false); },
   cat(b) { const k = b.dataset.k; S.cats = S.cats.includes(k) ? S.cats.filter(c => c !== k) : [...S.cats, k]; ir("montar", false); },
   revelar,
-  ouvir(b) { Som.tocar(b.dataset.k); },
   nivel(b) { const k = +b.dataset.k; S.niveis = S.niveis.includes(k) ? S.niveis.filter(n => n !== k) : [...S.niveis, k]; ir("montar", false); },
   perdoar(b) { S.mem.banidas.splice(+b.dataset.i, 1); ir("montar", false); },
   origem(b) { const k = b.dataset.k; S.origens = S.origens.includes(k) ? S.origens.filter(o => o !== k) : [...S.origens, k]; ir("montar", false); },
