@@ -327,7 +327,7 @@ const ACOES = {
   instalar() {
     if (convite) { convite.prompt(); convite = null; return; }
     const iphone = /iphone|ipad/i.test(navigator.userAgent);
-    perguntar("Instalar no celular", iphone ? "No Safari, toque em Compartilhar (o quadrado com a seta para cima) e escolha “Adicionar à Tela de Início”." : "No Chrome, toque nos três pontinhos do canto e escolha “Adicionar à tela inicial” ou “Instalar app”.", []);
+    perguntar("Instalar no celular", iphone ? "No Safari, toque em Compartilhar (o quadrado com a seta para cima). Se não aparecer, toque antes nos três pontinhos. Depois escolha “Adicionar à Tela de Início”." : "No Chrome, toque nos três pontinhos do canto e escolha “Adicionar à tela inicial” ou “Instalar app”.", []);
   },
 };
 function rever() {
