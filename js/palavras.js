@@ -33,6 +33,19 @@ BR3: Bolo de rolo, Cartola nordestina, Bolo Souza Leão, Nego bom
 BR2: Pé de moça, Quebra-queixo, Puxa-puxa, Bala de coco
 BR1: Geladinho gourmet, Açaí na tigela, Creme de cupuaçu
 BR1: Broa de milho, Bolo de mandioca, Pamonha doce
+BR1: Bolo de banana, Bolo de laranja, Bolo de coco, Bolo de maçã
+BR1: Bolo formigueiro, Bolo mármore, Bolo de paçoca, Bolo de amendoim
+BR1: Bolo prestígio, Bolo floresta negra, Bolo de brigadeiro, Bolo de morango
+BR1: Picolé de uva, Picolé de limão, Picolé de coco, Picolé de groselha
+BR1: Sorvete de flocos, Sorvete de creme, Sorvete de morango, Sorvete napolitano
+BR1: Taça de sorvete, Casquinha, Sundae, Banana split
+BR1: Brigadeirão, Torta de bolacha, Palha italiana, Bolo de pote
+BR1: Doce de banana, Doce de figo, Doce de batata-doce, Doce de laranja
+BR1: Sequilho, Casadinho, Bem-casado, Biscoito amanteigado
+BR1: Cuca de banana, Torta de banana, Banana frita, Banana assada
+BR1: Tapioca doce, Crepe de chocolate, Pastel de banana, Pizza de chocolate
+BR1: Granulado, Coco ralado, Cacau em pó, Paçoca esfarelada
+BR1: Mousse de maracujá, Mousse de limão, Mousse de chocolate
 MU2: Tiramisù, Gelato, Panna cotta, Cannoli
 MU2: Macaron, Petit gateau, Crème brûlée, Profiteroles
 MU1: Cheesecake, Donut, Cupcake, Muffin
@@ -81,6 +94,34 @@ BR3: Sarapatel, Buchada de bode, Xinxim de galinha, Caruru
 BR1: Pão com salame, X-salada de trailer, Pão com linguiça, Pão com mortadela
 BR1: Sanduíche de pernil, Pão com ovo, Pão na chapa
 BR3: Ora-pro-nóbis, Taioba, Couve refogada, Jiló frito
+BR1: Pastel de carne, Pastel de queijo, Pastel de palmito, Pastel de vento
+BR1: Empadão, Torta de frango, Torta de sardinha, Quiche
+BR1: Pão de alho, Pão de milho, Pão integral, Pão caseiro
+BR1: Bolinho de bacalhau, Bolinho de arroz, Bolinho de aipim, Bolinho de feijoada
+BR1: Pizza de calabresa, Pizza de muçarela, Pizza portuguesa, Pizza de frango
+BR1: Tapioca de queijo, Tapioca de carne-seca, Tapioca de coco, Tapioca de frango
+BR1: Feijão-carioca, Feijão-preto, Feijão-branco, Feijão-fradinho
+BR1: Arroz branco, Arroz integral, Arroz à grega, Arroz com brócolis
+BR1: Frango frito, Frango grelhado, Frango ensopado, Frango empanado
+BR1: Carne assada, Carne de porco, Costelinha, Bisteca
+BR1: Contrafilé, Filé-mignon, Patinho (carne), Acém
+BR1: Linguiça toscana, Linguiça de frango, Linguiça apimentada, Salsichão
+BR1: Espetinho de carne, Espetinho de frango, Espetinho de coração, Espetinho de camarão
+BR1: Caldo de mandioca, Caldo de mocotó, Canjiquinha, Sopa de macarrão
+BR1: Sopa de feijão, Sopa de abóbora, Sopa de ervilha, Sopa de cebola
+BR1: Amendoim japonês, Amendoim torrado, Ovo de codorna, Batata chips
+BR1: Torrada, Biscoito de água e sal, Biscoito de arroz, Salgadinho de milho
+BR1: Macarrão à bolonhesa, Macarrão ao molho branco, Macarrão com salsicha, Macarrão com queijo
+BR1: Salpicão, Salada de repolho, Salada de alface, Salada de beterraba
+BR1: Peixe frito, Peixe assado, Isca de peixe, Caldo de peixe
+BR1: Queijo prato, Queijo parmesão, Ricota, Queijo provolone, Queijo canastra
+BR1: Pão com manteiga, Pão com requeijão, Pão com queijo, Pão com goiabada
+BR1: X-burguer, X-bacon, X-egg, X-frango
+BR1: Enroladinho de queijo, Hamburgão, Esfiha fechada, Pastel assado
+BR1: Café da manhã, Almoço, Lanche da tarde, Jantar, Ceia
+BR1: Fígado acebolado, Moela, Língua de boi, Bucho
+BR1: Molho de tomate, Molho branco, Molho shoyu, Molho de alho, Molho rosé
+BR2: Casquinha de siri, Camarão na moranga, Caldeirada, Camarão empanado
 MU1: Pizza, Pizza de frigideira, Pão de pizza, Torta salgada
 MU1: Lasanha, Nhoque, Macarronada, Macarrão de forno
 MU1: Sushi, Temaki, Yakisoba, Rolinho primavera
@@ -119,6 +160,24 @@ BR1: Pimenta-do-reino, Pimenta malagueta, Colorau, Pimenta biquinho
 BR3: Pequi, Buriti, Baru, Guariroba
 BR3: Umbu, Mangaba, Cajá-manga
 BR1: Açaí (fruta), Bacuri, Tucumã, Pupunha
+BR1: Laranja-pera, Laranja-lima, Laranja-bahia, Laranja-da-terra
+BR2: Manga espada, Manga rosa, Manga palmer, Manga tommy
+BR1: Limão-cravo, Limão-siciliano, Limão-taiti
+BR2: Pimenta dedo-de-moça, Pimenta-de-cheiro, Pimenta-cumari
+BR1: Acelga, Almeirão, Chicória, Couve-manteiga
+BR1: Vagem, Ervilha-torta, Milho verde
+BR1: Ameixa, Nectarina, Nêspera, Figo
+BR2: Jenipapo, Cajá, Tamarindo, Murici
+BR1: Fubá, Farinha de trigo, Polvilho, Amido de milho, Farinha de rosca
+BR1: Óleo de soja, Azeite, Vinagre, Azeite de dendê, Banha de porco
+BR1: Açúcar cristal, Açúcar refinado, Açúcar de confeiteiro, Açúcar demerara
+BR1: Alho em pó, Páprica, Açafrão, Cominho
+BR1: Camomila, Erva-cidreira, Boldo, Poejo
+BR1: Dúzia, Quilo, Litro
+BR1: Caixote, Engradado, Saco de estopa, Cesta de palha
+BR2: Semente de girassol, Linhaça, Chia, Gergelim
+BR1: Cacho, Penca, Maço, Fatia
+BR1: Casca, Caroço, Bagaço, Semente, Polpa
 MU2: Kiwi, Pitaya, Carambola, Lichia
 AM1: Laranja, Mexerica, Limão, Lima
 AM1: Banana, Banana-da-terra, Banana-maçã, Banana-ouro
@@ -149,6 +208,17 @@ BR1: Coca-Cola, Guaraná, Fanta, Tubaína
 BR1: Caipirinha, Batida, Quentão, Vinho quente
 BR1: Chimarrão, Tereré, Chá mate, Chá de camomila
 BR1: Cachaça, Vodca, Uísque, Rum, Tequila
+BR1: Suco de caju, Suco de acerola, Suco de goiaba, Suco de manga
+BR1: Chá de boldo, Chá de erva-cidreira, Chá de hortelã, Chá de gengibre
+BR1: Caipifruta, Batida de coco, Licor de jenipapo, Catuaba
+BR1: Litrão, Latão, Long neck
+BR1: Vinho tinto, Vinho branco, Vinho de garrafão, Vinho rosé
+BR1: Água mineral, Água filtrada, Água da torneira
+BR1: Toddy, Nescau, Ovomaltine, Toddynho
+BR1: Café amargo, Pingado, Café com açúcar, Café com adoçante
+BR1: Copo americano, Copo de requeijão, Caneca de chope, Copo de shot
+BR1: Leite integral, Leite desnatado, Leite de caixinha, Leite de saquinho
+BR1: Coador de pano, Filtro de papel, Bule, Chaleira
 MU2: Mojito, Margarita, Piña colada, Martini
 AM1: Café, Chá, Cappuccino, Chocolate quente, Café com leite
 AM2: Cerveja, Chope, Vinho, Champanhe, Sidra
@@ -171,6 +241,22 @@ BR3: Paca, Cutia, Tatu-bola
 BR3: Ararinha-azul, Tuiuiú, Harpia, Seriema
 BR2: Sucuri, Jararaca, Cascavel (cobra), Jiboia
 BR2: Sabiá, João-de-barro, Curió, Trinca-ferro
+BR1: Galinha-d'angola, Galinha caipira, Garnisé, Pintinho
+BR2: Anta, Queixada, Veado-campeiro, Ema
+BR2: Ariranha, Lontra, Peixe-boi
+BR2: Mico-estrela, Macaco-prego, Bugio, Macaco-aranha
+BR2: Traíra, Lambari, Pacu, Tambaqui, Dourado (peixe)
+BR1: Calango, Teiú, Jacaré-de-papo-amarelo
+BR2: Cobra-coral, Cobra-cipó, Surucucu, Cobra-d'água
+BR1: Gato preto, Gato siamês, Gato persa, Gato laranja
+BR1: Vira-lata caramelo, Buldogue, Shih tzu, Yorkshire
+BR1: Cigarra, Bicho-pau, Esperança (inseto), Barbeiro (inseto)
+BR1: Abelha-rainha, Zangão, Mamangava, Abelha jataí
+BR2: Quero-quero, Anu, Gralha-azul, Sanhaço
+BR1: Galinheiro, Chiqueiro, Estábulo, Canil
+BR1: Latido, Miado, Mugido, Relincho, Cacarejo
+BR1: Rabo, Focinho, Pata, Crista, Chifre
+BR1: Asa, Bico, Pena, Escama
 MU1: Elefante, Rinoceronte, Hipopótamo
 MU1: Girafa, Camelo, Avestruz
 MU1: Urso, Panda, Coala, Urso-polar
@@ -216,6 +302,37 @@ AM3: Caranguejo-eremita, Lagostim, Peixe-palhaço, Cavalo-marinho
 
   casa: { nome: "Coisas de casa", texto: `
 BR1: Garrafa térmica, Jarra, Filtro de barro, Moringa
+BR1: Esponja de louça, Palha de aço, Bucha vegetal, Escovão
+BR1: Rede de varanda, Cadeira de fio, Banco de madeira, Espreguiçadeira
+BR1: Fogão a lenha, Fogareiro, Forno a lenha, Fogão industrial
+BR1: Panela de barro, Panela de ferro, Panela de pedra, Tacho de cobre
+BR1: Cuscuzeira, Omeleteira, Pipoqueira, Sanduicheira
+BR1: Forma de bolo, Forma de pudim, Assadeira, Forma de pizza
+BR1: Escorredor de louça, Porta-talheres, Fruteira, Porta-temperos
+BR1: Faca de pão, Faca de churrasco, Facão, Canivete
+BR1: Bebedouro, Purificador de água, Garrafão
+BR1: Açucareiro, Saleiro, Paliteiro, Manteigueira
+BR1: Toalha de crochê, Caminho de mesa, Jogo americano, Descanso de panela
+BR1: Inseticida, Raquete elétrica, Mosquiteiro, Repelente de tomada
+BR1: Sabão de coco, Sabão em barra, Alvejante, Limpa-vidros
+BR1: Rolo de macarrão, Pilão, Socador de alho, Moedor de carne
+BR1: Azulejo, Porcelanato, Taco de madeira
+BR1: Tijolo, Telha, Bloco de concreto, Viga
+BR1: Cimento, Cal, Argamassa, Rejunte
+BR1: Caixa-d'água, Cisterna, Poço, Hidrômetro
+BR1: Cerca elétrica, Muro, Cerca de arame, Grade
+BR1: Tanquinho, Centrífuga, Lava-louças
+BR1: Quarto de casal, Quarto de visita, Quarto de bagunça, Despensa
+BR1: Área de serviço, Copa, Corredor, Hall de entrada
+BR1: Mesa de jantar, Mesa de bar, Mesa de computador
+BR1: Trena, Nível de bolha, Colher de pedreiro, Prumo
+BR1: Rolo de pintura, Pincel, Lixa, Espátula
+BR1: Bucha de parede, Gancho, Arruela, Dobradiça
+BR1: Fio elétrico, Disjuntor, Soquete, Plugue
+BR1: Ventilador de teto, Ventilador de mesa, Ventilador de coluna
+BR1: Cama de solteiro, Cama de casal, Cama box, Colchonete
+BR1: Conta de luz, Conta de água, Conta de internet, Aluguel
+BR1: Goteira, Infiltração, Mofo, Rachadura
 AM1: Sofá, Poltrona, Puff, Cadeira de balanço, Sofá-cama
 AM1: Cama, Rede, Colchão, Beliche, Berço
 AM1: Mesa, Escrivaninha, Bancada, Balcão, Mesinha de centro
@@ -274,6 +391,29 @@ AM1: Rack, Estante, Prateleira, Armário de cozinha, Gaveta
   roupas: { nome: "Roupas e acessórios", texto: `
 BR1: Chinelo, Sandália, Crocs, Pantufa
 BR1: Biquíni, Maiô, Canga, Saída de praia
+BR1: Alpargata, Sapatênis, Papete, Botina, Coturno
+BR1: Camisa xadrez, Camisa florida, Camisa listrada, Camisa jeans
+BR1: Blusa de alcinha, Cropped, Tomara que caia, Top
+BR2: Calça capri, Calça pantalona, Calça bailarina, Calça rasgada
+BR1: Cueca, Calcinha, Sutiã
+BR1: Vestido de festa, Vestido de verão, Vestido de renda, Vestido tubinho
+BR1: Chapéu de cangaceiro, Chapéu de boiadeiro, Chapéu-panamá, Chapéu de praia
+BR1: Fitinha do Bonfim, Pulseira de miçanga, Pulseira de couro
+BR1: Bolsa de praia, Bolsa de mão, Bolsa térmica, Ecobag
+BR1: Crochê, Tricô, Renda, Bordado, Fuxico
+BR1: Jeans, Algodão, Couro, Lã, Seda
+BR1: Estampa de oncinha, Estampa xadrez, Estampa floral, Estampa de bolinha
+BR1: Base (maquiagem), Pó compacto, Delineador, Corretivo
+BR1: Francesinha, Unha de gel, Unha decorada
+BR1: Cabelo crespo, Cabelo raspado, Cabelo tingido, Cabelo comprido
+BR1: Moicano, Black power, Topete, Mullet
+BR1: Escova progressiva, Permanente, Luzes, Hidratação capilar
+BR1: Gel de cabelo, Creme de pentear, Laquê, Óleo capilar
+BR1: Grampo, Piranha (cabelo), Xuxinha, Bobe
+BR1: Roupa de ginástica, Roupa de banho, Roupa social, Roupa de festa
+BR1: Avental, Luva de borracha, Touca descartável
+BR1: Body de bebê, Sapatinho de crochê, Babador, Touquinha
+BR1: Bolso, Gola, Capuz, Manga comprida
 AM1: Camiseta, Regata, Camisa social, Camisa polo, Camisa de time
 AM1: Calça jeans, Legging, Moletom, Calça social, Calça cargo
 AM1: Bermuda, Short, Saia, Sunga
@@ -306,6 +446,36 @@ AM1: Protetor solar, Hidratante, Bronzeador, Repelente
 BR1: Shopping, Camelódromo, Galeria, Brechó
 BR1: Fazenda, Sítio, Chácara, Haras
 BR2: Floresta, Mangue, Cerrado, Caatinga
+BR1: Barraca de pastel, Barraca de coco, Carrinho de pipoca, Carrinho de cachorro-quente
+BR1: Lan house, Locadora, Fliperama, Banca de jornal
+BR1: Loja de utilidades, Bazar, Papelaria, Loja de brinquedos
+BR1: Sacolão, Quitanda, Mercearia
+BR1: Sapataria, Loja de roupa, Joalheria, Ótica
+BR1: Sorveteria, Doceria, Loja de chocolate, Casa de açaí
+BR1: Pastelaria, Hamburgueria, Temakeria, Creperia
+BR1: Praça de alimentação, Food truck, Quiosque, Barraquinha
+BR1: Ponto de ônibus, Ponto de táxi, Estação de metrô, Terminal de ônibus
+BR1: Favela, Condomínio, Conjunto habitacional, Vila
+BR1: Centro da cidade, Zona rural, Periferia, Distrito
+BR1: Rua, Praça, Esquina, Calçada, Calçadão
+BR1: Salão paroquial, Igreja evangélica, Terreiro, Centro espírita
+BR1: Campinho, Campo de várzea, Quadra de areia, Campo society
+BR1: Clube, Pesque-pague, Sede campestre
+BR1: Toboágua, Piscina natural, Piscina infantil, Sauna
+BR1: Córrego, Nascente, Bica
+BR1: Roça, Horta, Pomar, Canavial, Cafezal
+BR1: Rancho, Casa de praia, Casa de campo, Chalé, Cabana
+BR1: Barraco, Palafita, Casa de pau a pique, Oca
+BR1: Quartel, Posto policial, Presídio, Corpo de bombeiros
+BR1: UPA, Maternidade, Santa Casa, Hemocentro
+BR1: Berçário, Jardim de infância, Escola técnica, Universidade federal
+BR1: Vidraçaria, Marcenaria, Serralheria, Gráfica
+BR1: Fábrica, Armazém, Frigorífico
+BR2: Garimpo, Pedreira, Olaria, Carvoaria
+BR1: Lixão, Ferro-velho, Aterro sanitário, Cooperativa de reciclagem
+BR1: Estacionamento, Pátio, Guarita, Portaria
+BR1: Salão de festas, Buffet infantil, Centro de convenções
+BR1: Orla, Píer, Cais, Marina
 MU1: Castelo, Palácio, Mansão, Torre
 MU1: Deserto, Dunas, Polo Norte, Safári
 AM1: Praia, Piscina, Cachoeira, Lagoa, Rio
@@ -371,12 +541,59 @@ BR2: Usina de Itaipu, Rodovia Transamazônica, Ponte Rio-Niterói
 BR2: Mãe Menininha, Preto velho, Benzedeira, Pai de santo
 BR2: Nossa Senhora Aparecida, São Benedito, Santo Antônio
 BR3: Negrinho do Pastoreio, Vitória-régia (lenda), Cobra Grande, Mapinguari
+BR1: Uai, Oxente, Bah, Eita
+BR1: Rolê, Resenha, Farra, Saideira
+BR1: Cafona, Chique, Descolado
+BR1: Pão-duro, Mão-aberta, Folgado, Enrolado
+BR1: Puxa-saco, Dedo-duro, Fofoqueiro, Metido
+BR1: Carro de som, Carro do ovo, Caminhão do gás, Carro da pamonha
+BR1: Sanfoneiro, Violeiro, Repentista, Seresteiro
+BR1: Passista, Porta-bandeira, Mestre-sala, Rainha de bateria
+BR1: Carro alegórico, Samba-enredo, Abre-alas, Comissão de frente
+BR1: Confete de carnaval, Serpentina, Spray de espuma, Glitter
+BR2: Marchinha, Samba de roda, Pagode baiano, Partido alto
+BR2: Festa do Divino, Folia de Reis, Congado, Cavalhada
+BR1: Iemanjá, Oxum, Ogum, Iansã
+BR1: Romaria, Procissão, Novena, Missa
+BR1: Loira do banheiro, Chupa-cabra, Mulher de branco
+BR1: Baiana do acarajé, Pipoqueiro, Sorveteiro, Vendedor de coco
+BR2: Cangaceiro, Tropeiro, Bandeirante, Seringueiro, Garimpeiro
+BR1: Caipira, Caiçara, Ribeirinho, Quilombola
+BR1: Capixaba, Catarinense, Paranaense, Goiano
+BR1: Pernambucano, Cearense, Maranhense, Paraibano
+BR1: Norte, Nordeste, Sudeste, Sul, Centro-Oeste
+BR1: Carteira de trabalho, Certidão de nascimento, Cartão do SUS, Comprovante de residência
+BR1: Cartão de débito, Carnê, Fiado, Dinheiro vivo
+BR1: Vaquinha, Consórcio, Empréstimo, Financiamento
+BR1: Nota de dois reais, Nota de cinquenta reais, Nota de cem reais, Moeda de um real
+BR1: Imposto de Renda, IPTU, Taxa de lixo
+BR1: Vale-gás, Auxílio emergencial, Cesta básica, Farmácia Popular
+BR1: Quina, Lotofácil, Tele Sena, Lotomania
+BR1: Rodeio, Prova do laço, Exposição agropecuária
+BR1: Cuia, Bomba de chimarrão, Erva-mate
+BR2: Cordel, Repente, Causo, Embolada
+BR2: Catira, Fandango, Carimbó, Xaxado, Ciranda
+BR1: Surdo (tambor), Tamborim, Zabumba, Caxixi
+BR1: Boneco de Olinda, Carranca, Namoradeira de janela, Boneca de pano
+BR2: Vaso de barro, Renda de bilro, Escultura de madeira, Balaio
+BR1: Simpatia, Reza, Mandinga, Banho de ervas
 ` },
 
   festas: { nome: "Festas e datas", texto: `
 BR1: Churrasco, Luau, Piquenique, Coquetel
 BR1: Balão de festa, Bexiga d'água, Balão junino, Balão de gás hélio
 BR1: Quadrilha, Pau de sebo, Correio elegante, Barraca do beijo
+BR1: Dia do Professor, Dia da Mulher, Dia do Trabalhador, Dia da Árvore
+BR1: Quarta-feira de Cinzas, Sexta-feira Santa, Sábado de Aleluia, Finados
+BR1: Festa do pijama, Festa à fantasia, Festa na piscina, Baile de debutante
+BR1: Mesa de doces, Mesa de frios, Bolo de casamento, Barca de sushi
+BR1: Camarote, Pista, Área VIP, Arquibancada
+BR1: Comanda, Couvert, Gorjeta, Consumação
+BR1: Crisma, Catequese, Encontro de casais
+BR1: Festa do milho, Festa da uva, Festa do morango
+BR1: Casamento no civil, Casamento na igreja, Casamento na praia
+BR1: Convidado, Penetra, Anfitrião, Aniversariante
+BR1: Fantasia de pirata, Fantasia de bruxa, Fantasia de palhaço
 MU1: Papai Noel, Coelhinho da Páscoa, Fada do Dente, Rei Mago
 MU1: Halloween, Sexta-feira 13, Baile de máscaras
 MU2: Dia de Ação de Graças, Dia de São Patrício, Dia dos Mortos no México, Ano-Novo Chinês
@@ -400,6 +617,18 @@ AM1: Discurso, Brinde, Aplauso, Homenagem
 ` },
 
   familia: { nome: "Família e pessoas", texto: `
+BR1: Bisavô, Tio-avô, Tataravô
+BR1: Sobrinho, Afilhado, Neto, Enteado
+BR1: Casado, Solteiro, Viúvo, Divorciado
+BR1: Amigo de infância, Colega de sala, Colega de quarto
+BR1: Valentão, Nerd, Tímido, Popular
+BR1: Playboy, Patricinha, Roqueiro, Funkeiro, Hippie
+BR1: Torcedor, Jogador, Técnico, Comentarista
+BR1: Preguiçoso, Bagunceiro, Comilão, Dorminhoco
+BR1: Engraçado, Simpático, Carinhoso, Educado
+BR1: Chorão, Dengoso, Birrento, Mimado
+BR1: Idoso, Jovem, Adulto
+BR1: Filha, Irmã, Prima, Neta
 AM1: Mãe, Avó, Madrasta, Comadre, Tia
 AM1: Pai, Avô, Padrasto, Tio
 AM1: Sogra, Sogro, Cunhado, Genro, Nora
@@ -418,6 +647,29 @@ AM1: Apelido, Sobrenome, Nome composto, Assinatura
   profissoes: { nome: "Profissões", texto: `
 BR1: Motoboy, Carteiro, Entregador de pizza, Entregador de gás
 BR1: Vendedor, Camelô, Caixa de supermercado, Corretor de imóveis
+BR1: Feirante, Açougueiro, Peixeiro, Verdureiro
+BR1: Frentista, Borracheiro, Mecânico, Flanelinha
+BR1: Cobrador, Maquinista, Fiscal de ônibus
+BR1: Agente de saúde, Técnico de enfermagem, Socorrista, Parteira
+BR1: Fisioterapeuta, Nutricionista, Fonoaudiólogo, Dermatologista
+BR1: Cardiologista, Ortopedista, Oftalmologista, Ginecologista
+BR1: Recepcionista, Secretária, Telefonista, Operador de telemarketing
+BR1: Contador, Bancário, Gerente, Auditor
+BR1: Depiladora, Esteticista, Massagista
+BR1: Estoquista, Repositor, Empacotador, Operador de caixa
+BR1: Doceira, Boleira, Salgadeira
+BR1: Camareira, Lavadeira, Passadeira, Copeira
+BR1: Sapateiro, Relojoeiro, Ourives, Amolador de facas
+BR1: Boiadeiro, Peão, Lavrador, Tratorista
+BR1: Vidraceiro, Soldador, Gesseiro, Azulejista
+BR1: Montador de móveis, Instalador de internet, Técnico de geladeira
+BR1: Vendedor ambulante, Panfleteiro, Locutor de loja
+BR1: Professor de inglês, Professor de matemática, Professor de música
+BR1: Personal trainer, Professor de dança, Árbitro
+BR2: Carcereiro, Escrivão, Oficial de justiça
+BR1: Cabo, Sargento, Tenente, Capitão, Coronel
+BR1: Office-boy, Auxiliar administrativo, Jovem aprendiz
+BR1: Bibliotecário, Inspetor de alunos, Cantineira
 AM1: Médico, Enfermeiro, Dentista, Veterinário, Farmacêutico, Pediatra
 AM1: Professor, Diretor de escola, Pedagogo, Monitor, Coordenador
 AM1: Policial, Bombeiro, Segurança, Guarda de trânsito, Soldado, Vigia
@@ -449,6 +701,26 @@ AM1: Salva-vidas, Professor de natação, Surfista, Mergulhador
   esportes: { nome: "Esportes", texto: `
 BR1: Cruzeiro (time), Atlético Mineiro, América Mineiro
 BR1: Flamengo, Corinthians, Vasco, Palmeiras
+BR1: Rachão, Golzinho, Altinha, Bobinho
+BR1: Drible, Caneta (drible), Carretilha, Pedalada
+BR1: Gol olímpico, Gol de letra, Gol de canela
+BR1: Tiro de meta, Arremesso lateral, Cabeceio, Cruzamento
+BR1: Centroavante, Ponta-direita, Volante (futebol), Meia (futebol)
+BR1: Primeiro tempo, Segundo tempo, Prorrogação, Acréscimo
+BR1: Goleada, Virada, Empate, Derrota
+BR1: Vaia, Olé, Grito de gol, Foguetório
+BR1: Trave, Banco de reservas, Vestiário
+BR1: Caneleira, Meião, Luva de goleiro, Colete de treino
+BR1: Capoeirista, Lutador, Judoca, Boxeador
+BR1: Clássico, Final, Semifinal, Amistoso
+BR1: Bolão, Cartola FC, Álbum da Copa
+BR1: Saque, Cortada, Bloqueio, Manchete
+BR2: Cesta de três, Enterrada, Lance livre, Rebote
+BR2: Supino, Leg press, Rosca direta, Remada
+BR1: Whey protein, Creatina, Barrinha de cereal
+BR2: Beach tennis, Stand up paddle, Kitesurfe, Windsurfe
+BR1: Faixa branca, Faixa preta, Faixa azul, Faixa amarela
+BR1: Cavalgada, Hipismo, Corrida de cavalos
 MU1: Judô, Karatê, Jiu-jitsu, Taekwondo
 MU2: Golfe, Beisebol, Hóquei no gelo
 MU1: Copa do Mundo, Olimpíadas, Libertadores, Brasileirão
@@ -488,6 +760,22 @@ BR1: Amarelinha, Pular corda, Elástico, Pula-sela
 BR1: Pião, Ioiô, Bolinha de gude, Bilboquê
 BR1: Truco, Buraco, Pôquer, Paciência, Pife
 BR1: Par ou ímpar, Cara ou coroa, Jokenpô, Zerinho ou um
+BR1: Cabra-cega, Gato mia, Rabo do burro
+BR1: Cabo de guerra, Corrida de saco, Ovo na colher, Dança da laranja
+BR1: Adoleta, Escravos de Jó, Pirulito que bate bate
+BR1: Carrinho de brinquedo, Caminhão de madeira, Trenzinho, Cavalo de pau
+BR1: Panelinha, Fogãozinho, Maletinha de médico
+BR1: Pistola d'água, Estilingue, Espoleta
+BR1: Pega-varetas, Resta um, Cai não cai, Pula Pirata, Cara a Cara
+BR1: Aquaplay, Genius, Pogobol, Lousa mágica
+BR2: Sueca, Escopa, Vinte e um
+BR1: Copas (naipe), Espadas (naipe), Ouros (naipe), Paus (naipe)
+BR1: Adivinhação, Trava-língua, Enigma, Rima
+BR1: Elefantinho colorido, Mãe da rua, Coelhinho sai da toca, Chicotinho queimado
+BR1: Rabiola, Cerol, Carretel
+BR1: Tiro ao alvo, Jogo de argola, Boca do palhaço, Jogo de dardos
+BR1: Videogame, Jogo de tabuleiro, Jogo de cartas, Jogo de celular
+BR1: Cambalhota, Estrelinha, Parada de mão
 MU1: Lego, Quebra-cabeça, Cubo mágico, Pinos mágicos
 MU1: Super Mario, Sonic, Pac-Man, Donkey Kong
 MU1: Minecraft, Roblox, Fortnite, Free Fire
@@ -548,6 +836,17 @@ BR2: Ainda Estou Aqui, Bacurau, O Pagador de Promessas, Que Horas Ela Volta
 BR2: Turma do Pererê, Turma do Didi, Turma da Mônica Jovem
 BR1: Agostinho Carrara, Lineu, Dona Nenê, Bebel (A Grande Família)
 BR2: Capitão Nascimento, Zé Pequeno, Bené (Cidade de Deus), Buscapé
+BR1: Novela das seis, Novela das sete, Novela bíblica, Novela infantil
+BR1: Programa de auditório, Programa de culinária, Programa policial, Programa de fofoca
+BR1: Telejornal, Previsão do tempo, Plantão da Globo, Debate
+BR1: Comercial, Vinheta, Trailer
+BR1: Reality show, Documentário, Talk show
+BR1: Vilão, Mocinha, Galã, Figurante
+BR1: Cenário, Figurino, Roteiro, Dublagem
+BR1: Paredão, Líder do BBB, Anjo do BBB, Prova de resistência
+BR1: TV de tubo, Smart TV, TV a cabo, Antena parabólica
+BR2: Globoplay, Telecine, Multishow, GNT
+BR2: TV Cultura, RedeTV!, TV Gazeta, TV Aparecida
 MU1: Homem-Aranha, Batman, Super-Homem, Homem de Ferro
 MU1: Mulher-Maravilha, Viúva Negra, Mulher-Gato, Capitã Marvel
 MU1: Hulk (super-herói), Thor (super-herói), Capitão América, Shrek
@@ -627,6 +926,16 @@ MU2: Michael Myers, Pennywise, Ghostface, Leatherface
 
   musica: { nome: "Música", texto: `
 BR1: Bossa nova, MPB, Choro, Jazz
+BR1: Atirei o Pau no Gato, Ciranda Cirandinha, O Sapo Não Lava o Pé, A Dona Aranha
+BR1: Borboletinha, Marcha Soldado, Se Essa Rua Fosse Minha, Boi da Cara Preta
+BR1: Sertanejo universitário, Moda de viola, Sofrência
+BR1: Arrocha, Brega funk, Tecnobrega, Lambada
+BR1: Evidências, Fio de Cabelo, Boate Azul, Pense em Mim
+BR2: Garota de Ipanema, Aquarela do Brasil, Asa Branca, Trem das Onze
+BR1: Refrão, Melodia, Estrofe, Ritmo
+BR1: Rádio AM, Rádio FM, Podcast
+BR1: Música romântica, Música gospel, Música eletrônica, Música infantil
+BR1: Vocalista, Baterista, Guitarrista, Tecladista
 MU1: Rock, Heavy metal, Punk, Reggae
 MU2: Tango argentino, Flamenco, Dança do ventre, Balé clássico
 MU3: Harpa celta, Gaita de foles, Castanholas, Cítara
@@ -647,6 +956,20 @@ AM3: Valsa, Tango, Bolero, Salsa (dança)
 ` },
 
   tecnologia: { nome: "Tecnologia", texto: `
+BR1: Golpe do Pix, Boleto falso, Link falso, Perfil falso
+BR1: Textão, Legenda, Hashtag, Bio
+BR1: Internet discada, Fibra óptica, Internet a rádio, 4G
+BR1: Modem, Roteador, Repetidor de Wi-Fi
+BR1: Chip, Cartão de memória, HD externo
+BR1: Recarga, Plano pós-pago, Plano controle
+BR2: MSN, Fotolog, Skype, ICQ
+BR1: Disquete, CD-ROM, Fita de videocassete, DVD
+BR1: Gov.br, Meu INSS, e-Título, Carteira digital de trânsito
+BR1: 99 (aplicativo), inDrive, BlaBlaCar
+BR1: Toque de celular, Vibração, Modo avião, Modo silencioso
+BR1: Maquininha de cartão, Caixa registradora, Leitor de código de barras
+BR1: Videoaula, Tutorial, Unboxing, Vlog
+BR1: Código de barras, QR Code, Código de rastreio, CEP
 AM1: WhatsApp, Telegram, SMS, E-mail
 AM1: Instagram, Facebook, TikTok, Orkut, Twitter
 AM1: Celular, Tablet, Notebook, Computador, Relógio inteligente
@@ -673,6 +996,20 @@ AM1: Câmera fotográfica, Webcam, Filmadora, Câmera de segurança
 ` },
 
   transporte: { nome: "Transportes", texto: `
+BR1: Gol (carro), Uno (carro), Celta, Palio, Corsa
+BR2: Hilux, Strada, Saveiro, S10
+BR2: Civic, Corolla, HB20, Onix
+BR1: Ônibus escolar, Ônibus de viagem, Ônibus circular, Ônibus de dois andares
+BR1: VLT, Teleférico, Bondinho, Trólebus
+BR1: Barco de pesca, Pedalinho, Barco a remo, Escuna
+BR1: Radar, Cone de trânsito, Olho de gato
+BR1: Estepe, Macaco de carro, Chave de roda, Triângulo de sinalização
+BR1: Câmbio, Acelerador, Retrovisor, Para-brisa, Porta-malas
+BR1: Adesivo de carro, Capa de banco, Cheirinho de carro
+BR1: Baliza, Marcha a ré, Ultrapassagem, Contramão
+BR1: Bilhete único, Catraca, Banco preferencial
+BR1: Carro zero, Carro usado, Carro popular, Carro de luxo
+BR1: Selim, Pedal, Guidão, Garupa
 MU1: Ferrari, Lamborghini, Porsche, Limusine
 AM1: Carro, Moto, Caminhonete, Van, Buggy
 AM1: Ônibus, Metrô, Trem, Bonde, Micro-ônibus
@@ -698,6 +1035,26 @@ AM1: Buzina, Sirene, Seta, Farol
   escola: { nome: "Escola e trabalho", texto: `
 BR1: Enem, Vestibular, Concurso público, Encceja
 BR1: Salário, Décimo terceiro, Férias, Vale-refeição
+BR1: Lápis de cor, Tinta guache, Cola colorida, Giz pastel
+BR1: Cartolina, Papel sulfite, Papel crepom, EVA
+BR1: Caligrafia, Ditado, Leitura
+BR1: Adição, Subtração, Multiplicação, Divisão
+BR1: Verbo, Substantivo, Adjetivo, Pronome
+BR1: Vogal, Consoante, Sílaba, Acento
+BR1: Vírgula, Ponto final, Interrogação, Exclamação
+BR1: Ensino médio, Ensino fundamental, Educação infantil, Supletivo
+BR1: TCC, Estágio, Relatório, Resumo
+BR2: Sisu, ProUni, Fies
+BR1: Carteira assinada, MEI, Freelancer, Bico (trabalho)
+BR1: Demissão, Promoção no trabalho, Aumento, Transferência
+BR1: Vale-alimentação, Plano de saúde, Vale-cultura
+BR1: Home office, Turno da noite, Meio período
+BR1: Protocolo, Ofício, Ata
+BR1: Pasta, Arquivo, Gaveteiro, Prancheta
+BR1: Post-it, Etiqueta, Adesivo
+BR1: Sala de aula, Diretoria, Sala dos professores
+BR1: Apostila, Livro didático, Caderno de desenho
+BR2: Senai, Senac, Sesc, Sesi
 AM1: Lápis, Caneta, Lapiseira, Giz de cera, Canetinha, Marca-texto
 AM1: Borracha, Branquinho, Apontador
 AM1: Caderno, Agenda, Livro, Bloco de notas, Fichário
@@ -721,6 +1078,23 @@ AM1: Merenda, Cantina, Refeitório, Bandejão
 ` },
 
   natureza: { nome: "Natureza e clima", texto: `
+BR1: Jacarandá, Jequitibá, Araucária, Pau-ferro
+BR1: Goiabeira, Jabuticabeira, Laranjeira, Limoeiro
+BR1: Hibisco, Bromélia, Antúrio, Violeta, Azaleia
+BR1: Arruda, Alfazema, Guiné (planta)
+BR2: Jiboia (planta), Costela-de-adão, Zamioculca
+BR1: Mormaço, Sereno, Ventania, Chuvisco, Temporal
+BR1: Enxurrada, Alagamento, Deslizamento, Seca
+BR1: Onda de calor, Frente fria, Friagem
+BR2: Pântano, Restinga, Várzea
+BR2: Cruzeiro do Sul, Três Marias, Estrela cadente, Via Láctea
+BR2: Quartzo, Ametista, Topázio, Água-marinha, Turmalina
+BR1: Minério de ferro, Petróleo, Carvão, Gás natural
+BR1: Esterco, Adubo, Terra vegetal
+BR1: Onda, Maré, Correnteza, Espuma
+BR1: Nascer do sol, Meio-dia, Anoitecer
+BR1: Broto, Flor, Espinho, Botão de flor
+BR1: Eucalipto, Seringueira, Bambu, Palmeira
 AM1: Sol, Lua, Estrela, Planeta, Asteroide
 AM1: Chuva, Granizo, Neve, Garoa, Tempestade, Geada
 AM1: Trovão, Relâmpago, Raio
@@ -747,6 +1121,27 @@ AM1: Grama, Mato, Trevo, Capim
 ` },
 
   corpo: { nome: "Corpo e saúde", texto: `
+BR1: Coxa, Canela (perna), Batata da perna, Virilha
+BR1: Sovaco, Braço, Antebraço, Pulso
+BR1: Testa, Papada, Covinha
+BR1: Dengue, Chikungunya, Zika, Febre amarela
+BR1: Catapora, Sarampo, Caxumba, Rubéola
+BR1: Azia, Prisão de ventre, Gases, Má digestão
+BR1: Dipirona, Paracetamol, Dorflex, Aspirina
+BR1: Vick VapoRub, Salonpas, Gelol, Arnica
+BR1: Band-Aid, Esparadrapo, Merthiolate, Gaze
+BR1: Soro caseiro, Benzimento, Compressa, Escalda-pés
+BR1: Frieira, Assadura, Brotoeja
+BR1: Chulé, Mau hálito, Caspa
+BR1: Galo na cabeça, Hematoma, Arranhão, Ralado
+BR1: Queimadura, Ferroada, Mordida, Picada
+BR1: Dente de leite, Dente do siso, Cárie, Obturação
+BR2: Miopia, Astigmatismo, Daltonismo, Catarata
+BR1: Receita médica, Atestado médico, Encaminhamento, Bula
+BR1: Cólica, Enxaqueca, Pontada
+BR1: Canhoto, Destro, Ambidestro
+BR1: Careca, Grisalho, Ruivo, Loiro
+BR1: Banho quente, Banho frio, Banho de mar, Banho de chuva
 AM1: Mão, Pé, Dedo, Punho
 AM1: Joelho, Cotovelo, Ombro, Tornozelo
 AM1: Olho, Orelha, Nariz, Boca, Bochecha
@@ -777,6 +1172,38 @@ AM1: Check-up, Ultrassom, Exame de vista, Raio X
 ` },
 
   vida: { nome: "Ações", texto: `
+BR1: Fofocar, Bisbilhotar, Espiar
+BR1: Zoar, Provocar, Imitar
+BR1: Enrolar, Disfarçar, Fingir, Enganar
+BR1: Gastar, Economizar, Investir, Parcelar
+BR1: Bater, Beliscar, Cutucar, Arranhar
+BR1: Coçar, Apertar, Massagear, Acariciar
+BR1: Olhar, Encarar, Piscar
+BR1: Ouvir, Cheirar, Tocar, Provar
+BR1: Sentar, Deitar, Agachar, Ajoelhar
+BR1: Chegar, Sair, Entrar, Voltar
+BR1: Encher, Esvaziar, Derramar, Transbordar
+BR1: Misturar, Mexer, Coar, Peneirar
+BR1: Descascar, Picar, Ralar, Fatiar
+BR1: Beber, Chupar, Morder, Engasgar
+BR1: Convidar, Visitar, Receber, Hospedar
+BR1: Agradecer, Pedir, Desculpar, Perdoar
+BR1: Mandar, Obedecer, Proibir, Permitir
+BR1: Trabalhar, Folgar, Contratar, Demitir
+BR1: Dobrar, Estender, Torcer, Pendurar
+BR1: Vestir, Calçar, Despir, Abotoar
+BR1: Postar, Curtir, Compartilhar, Comentar, Seguir
+BR1: Baixar, Instalar, Atualizar, Deletar
+BR1: Pescar, Caçar, Laçar, Domar
+BR1: Rezar, Benzer, Confessar
+BR1: Vaiar, Aplaudir, Comemorar
+BR1: Capinar, Arar, Semear, Adubar
+BR1: Martelar, Serrar, Lixar
+BR1: Balançar, Girar, Sacudir, Tremer
+BR1: Contar, Somar, Dividir, Multiplicar
+BR1: Separar, Reatar, Trair, Ficar
+BR1: Cuspir, Arrotar, Vomitar, Babar
+BR1: Voar, Planar, Decolar, Pousar
 AM1: Dormir, Cochilar, Sonhar, Descansar
 AM1: Beijo, Abraço, Cafuné, Cumprimento
 AM1: Rir, Sorrir, Gargalhar, Chorar
@@ -833,6 +1260,32 @@ AM1: Construir, Montar, Consertar, Demolir
 
   ideias: { nome: "Sentimentos e ideias", texto: `
 BR1: Trevo de quatro folhas, Ferradura, Figa, Pé de coelho
+BR1: Preguiça, Cansaço, Tédio, Desânimo
+BR1: Esperança, Fé, Confiança, Gratidão
+BR1: Vontade, Desejo, Mania, Vício
+BR1: Respeito, Honestidade, Humildade, Gentileza
+BR1: Vaidade, Ganância, Egoísmo, Arrogância
+BR1: Calma, Paz, Silêncio
+BR1: Rico, Pobre, Famoso, Falido
+BR1: Segunda-feira, Sexta-feira, Sábado, Domingo
+BR1: Janeiro, Fevereiro, Junho, Dezembro
+BR1: Ontem, Hoje, Amanhã
+BR1: Semana, Mês, Ano, Década
+BR1: Minuto, Segundo, Hora
+BR1: Sim, Não, Talvez
+BR1: Muito, Pouco, Nada, Tudo
+BR1: Quente, Frio, Morno, Gelado
+BR1: Doce, Salgado, Azedo, Amargo
+BR1: Grande, Pequeno, Médio, Gigante
+BR1: Duro, Mole, Macio, Áspero
+BR1: Velho, Novo, Usado, Moderno
+BR1: Bonito, Feio, Charmoso, Elegante
+BR1: Rápido, Lento, Apressado
+BR1: Azul, Verde, Amarelo, Vermelho
+BR1: Preto, Branco, Marrom, Bege
+BR1: Círculo, Quadrado, Retângulo, Losango
+BR1: Oi, Tchau, Bom dia, Boa noite
+BR1: Obrigado, Por favor, Desculpa, Com licença
 MU2: Alienígena, Monstro, Pé-grande, ET de Varginha
 MU1: Rei, Rainha, Príncipe, Imperador
 MU1: Pirata, Ninja, Samurai, Cavaleiro medieval, Viking
@@ -862,6 +1315,9 @@ AM1: Milagre, Mágica, Truque
 
   mundo: { nome: "Viagens", texto: `
 BR1: Beto Carrero World, Hopi Hari, Beach Park, Playcenter
+BR1: Passeio de escuna, Passeio de buggy, Passeio de barco, Passeio a cavalo
+BR1: Farofeiro, Banhista, Vendedor de praia
+BR1: Check-in, Check-out, Diária
 MU1: Disney, Parque da Universal
 MU2: Monte Everest, Monte Fuji
 MU2: Mona Lisa, A Última Ceia, O Grito, Noite Estrelada
@@ -876,6 +1332,20 @@ AM1: Guia turístico, Turista, Mochileiro, Agente de viagem
 ` },
 
   objetos: { nome: "Miudezas e bugigangas", texto: `
+BR1: Medalhinha, Crucifixo, Imagem de santo
+BR1: Garrafa PET, Latinha, Caixa de leite, Vidro de azeitona
+BR1: Palito de fósforo, Palito de churrasco, Palito de picolé
+BR1: Vela de sete dias, Lamparina, Castiçal, Vela de citronela
+BR1: Caderneta, Calendário, Livro de receitas
+BR1: Nota fiscal, Recibo, Garantia, Orçamento
+BR1: Dedal, Máquina de costura, Fita de cetim
+BR1: Espeto, Grelha, Abanador, Pegador de carne
+BR1: Vuvuzela, Corneta, Matraca
+BR1: Cortador de unha, Pinça, Barbeador
+BR1: Cotonete, Lenço umedecido, Absorvente
+BR1: Cercadinho, Bebê-conforto, Banheirinha, Mordedor
+BR1: Berrante, Sela, Espora, Chicote
+BR1: Bibelô, Vaso de vidro, Cinzeiro, Estatueta
 AM1: Dinheiro, Moeda, Cédula, Ficha de fliperama
 AM1: Sacola plástica, Caixa de papelão, Saco de lixo, Embrulho
 AM2: Binóculo, Telescópio, Lupa, Microscópio
@@ -1647,6 +2117,24 @@ BR1: Petrobras, Ipiranga (posto), Vale
 BR1: Tramontina, Brastemp, Consul, Arno
 BR1: Rider, Ipanema (chinelo), Melissa, Grendene
 BR1: Café Pilão, Café 3 Corações, Café Melitta, Café Caboclo
+BR1: Passatempo, Trakinas, Negresco, Bono
+BR1: Fandangos, Baconzitos, Cebolitos, Torcida (salgadinho)
+BR1: Halls, Trident, Bubbaloo, Ploc
+BR1: Diamante Negro, Prestígio, Chokito, Baton, Charge
+BR1: Chicabon, Cornetto, Eskibon, Fruttare
+BR1: Maggi, Knorr, Hellmann's, Quero (marca)
+BR1: Qualy, Doriana, Delícia (margarina), Vigor
+BR2: Itambé, Piracanjuba, Parmalat, Elegê
+BR1: Veja (limpeza), Pinho Sol, Ajax, Cif
+BR1: Rexona, Dove, Monange, Nivea
+BR1: Colgate, Oral-B, Sorriso (pasta de dente), Close Up
+BR1: Palmolive, Lux, Phebo, Protex
+BR2: Pantene, Elseve, Salon Line, Seda (xampu)
+BR1: Faber-Castell, Bic, Tilibra, Pritt
+BR2: Outback, Madero, China in Box, Coco Bambu
+BR1: Nubank, C6 Bank, Neon, Will Bank
+BR2: Localiza, Movida, Unidas
+BR1: Electrolux, Mondial, Britânia, Philco
 MU1: McDonald's, Burger King, KFC, Subway
 MU2: Starbucks, Dunkin' Donuts, Krispy Kreme, Häagen-Dazs
 MU1: Pepsi, Sprite, Dr Pepper, Schweppes, Red Bull
