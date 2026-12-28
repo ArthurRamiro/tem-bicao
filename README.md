@@ -2,8 +2,6 @@
 
 Jogo de palavras secretas para jogar em família/amigos, de 3 a 20 pessoas, com um celular só. É um PWA: abre em qualquer smartphone pelo navegador, pode ser instalado na tela inicial e funciona sem internet.
 
-As regras são inspiradas no jogo Undercover (Yanstar Studio). Nome, personagens, desenhos, textos, palavras e código são próprios.
-
 ## Jogar no celular
 
 Abra este endereço no navegador do celular: **https://arthurramiro.github.io/tem-bicao/**
