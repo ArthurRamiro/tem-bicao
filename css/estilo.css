@@ -132,19 +132,19 @@ button.carta:nth-child(3n+1) { rotate: -1.500deg } button.carta:nth-child(3n) { 
 .link:disabled { opacity: .45; cursor: default }
 body[data-tela=suspense] { --luz: #2b2b33; --meio: #101014; --base: #000 }
 .palco { flex: 1; border: 0; background: none; display: grid; justify-items: center; align-content: center; gap: 18px; position: relative }
-.alvo { position: relative; border-radius: 50%; animation: pulsa 3.5s linear both } .alvo .avatar { width: min(44vw, 190px); height: auto; aspect-ratio: 1 }
-.alvo::before { content: ""; position: absolute; inset: -34%; border-radius: 50%; background: radial-gradient(closest-side, rgba(246,201,69,.55), transparent); z-index: -1; animation: brilha 3.5s linear both }
-@keyframes pulsa { 0%, 26.300%, 46.300%, 61.100%, 72.600%, 81.700% { transform: scale(1.12) } 9%, 24%, 35%, 45%, 54%, 60%, 67%, 71.500%, 77%, 81% { transform: scale(1) } 88.600% { transform: scale(1.22) } 91%, 100% { transform: scale(.94) } }
+.alvo { position: relative; border-radius: 50%; animation: pulsa 2.3s linear both } .alvo .avatar { width: min(44vw, 190px); height: auto; aspect-ratio: 1 }
+.alvo::before { content: ""; position: absolute; inset: -34%; border-radius: 50%; background: radial-gradient(closest-side, rgba(246,201,69,.55), transparent); z-index: -1; animation: brilha 2.3s linear both }
+@keyframes pulsa { 0%, 30.400%, 54.300%, 71.700% { transform: scale(1.12) } 14%, 29%, 42%, 53%, 63%, 70.500%, 78% { transform: scale(1) } 84.800% { transform: scale(1.22) } 90%, 100% { transform: scale(.94) } }
 @keyframes brilha { 0% { opacity: .2 } 88% { opacity: 1 } 91%, 100% { opacity: 0 } }
-.nomao { font: 800 40px/1.05 Sansita, serif; overflow-wrap: anywhere } .tres { display: flex; gap: 12px } .tres i { width: 13px; height: 13px; border-radius: 50%; background: var(--ouro); } .tres i:nth-child(1) { animation: surge .2s .92s both } .tres i:nth-child(2) { animation: surge .2s 1.62s both } .tres i:nth-child(3) { animation: surge .2s 2.54s both } @keyframes surge { from { opacity: 0; transform: scale(2.4) } }
+.nomao { font: 800 40px/1.05 Sansita, serif; overflow-wrap: anywhere } .tres { display: flex; gap: 12px } .tres i { width: 13px; height: 13px; border-radius: 50%; background: var(--ouro); } .tres i:nth-child(1) { animation: surge .2s .7s both } .tres i:nth-child(2) { animation: surge .2s 1.25s both } .tres i:nth-child(3) { animation: surge .2s 1.65s both } @keyframes surge { from { opacity: 0; transform: scale(2.4) } }
 .palco small { position: absolute; bottom: 6px; color: rgba(255,255,255,.6) }
 /* flagrante do bicão: clarão, zoom e tremida */
 [data-cena=bicao] #app::before { content: ""; position: fixed; inset: 0; background: #fff3c4; z-index: 5; pointer-events: none; animation: clarao .55s ease-out both } @keyframes clarao { to { opacity: 0 } }
 [data-cena=bicao] .revela { animation: treme .5s linear } @keyframes treme { 0%, 100% { transform: none } 15% { transform: translate(-12px, 5px) rotate(-1.500deg) } 32% { transform: translate(11px, -5px) rotate(1.500deg) } 50% { transform: translate(-8px, 3px) } 68% { transform: translate(6px, -2px) } 85% { transform: translate(-3px) } }
-[data-cena=bicao] .dupla > .boneco { animation: flagra .5s cubic-bezier(.2,1.5,.4,1) both, samba .435s .98s ease-in-out 6 alternate } @keyframes flagra { from { transform: scale(3.2); opacity: 0 } } @keyframes samba { from { transform: rotate(-6deg) translateX(-5px) } to { transform: rotate(6deg) translateX(5px) } }
-/* o paraquedista cai do céu durante o assobio e fica balançando no berimbau */
-[data-cena=para] .dupla > .boneco { transform-origin: 50% 0; animation: despenca 1.52s cubic-bezier(.45,0,.85,.6) both, balanca 1.32s 1.52s ease-in-out 4 alternate } @keyframes despenca { from { transform: translateY(-48vh) rotate(-25deg) } 35% { transform: translateY(-27vh) rotate(18deg) } 72% { transform: translateY(-11vh) rotate(-14deg) } } @keyframes balanca { from { transform: rotate(9deg) } to { transform: rotate(-9deg) } }
-[data-cena=para] .revela > :not(.dupla), [data-cena=para] .dupla > .avatar { animation: aparece .3s 1.55s both } @keyframes aparece { from { opacity: 0; transform: translateY(14px) } }
+[data-cena=bicao] .dupla > .boneco { animation: flagra .5s cubic-bezier(.2,1.5,.4,1) both, samba .36s .5s ease-in-out 6 alternate } @keyframes flagra { from { transform: scale(3.2); opacity: 0 } } @keyframes samba { from { transform: rotate(-6deg) translateX(-5px) } to { transform: rotate(6deg) translateX(5px) } }
+/* o paraquedista cai do céu durante o assobio e fica balançando */
+[data-cena=para] .dupla > .boneco { transform-origin: 50% 0; animation: despenca .78s cubic-bezier(.45,0,.85,.6) both, balanca .8s .78s ease-in-out 4 alternate } @keyframes despenca { from { transform: translateY(-48vh) rotate(-25deg) } 35% { transform: translateY(-27vh) rotate(18deg) } 72% { transform: translateY(-11vh) rotate(-14deg) } } @keyframes balanca { from { transform: rotate(9deg) } to { transform: rotate(-9deg) } }
+[data-cena=para] .revela > :not(.dupla), [data-cena=para] .dupla > .avatar { animation: aparece .3s .8s both } @keyframes aparece { from { opacity: 0; transform: translateY(14px) } }
 /* da casa: chega murcho */
 [data-cena=casa] .dupla > .boneco { animation: murcha 1.6s ease-out both } @keyframes murcha { 0% { transform: translateY(-26px); opacity: 0 } 18% { transform: none; opacity: 1 } 45% { transform: rotate(-5deg) } 72% { transform: rotate(4deg) translateY(5px) } }
 

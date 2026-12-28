@@ -110,8 +110,8 @@ const TELAS = {
         ${S.proprias.length ? `<ul class="lista">${S.proprias.map((p, i) => `<li><span style="flex:1">${esc(p.join(" e "))}</span><button class="icone" data-a="tirarPropria" data-i="${i}" aria-label="Apagar">${ICONES.x}</button></li>`).join("")}</ul>` : ""}</div></details>
       ${S.mem.banidas.length ? `<details class="papel" data-d="ban" ${abertos.ban ? "open" : ""}><summary><h2>Palavras que ninguém conhece (${S.mem.banidas.length})</h2></summary>
         <div class="pilha"><p>Não saem mais no sorteio. Toque no X para trazer de volta.</p><ul class="lista">${S.mem.banidas.map((p, i) => `<li><span style="flex:1">${esc(p)}</span><button class="icone" data-a="perdoar" data-i="${i}" aria-label="Trazer de volta ${esc(p)}">${ICONES.x}</button></li>`).join("")}</ul></div></details>` : ""}
-      <section class="papel"><label class="opcao" style="padding:0"><span>Som e suspense<small>Bateria antes de revelar quem saiu. Aumente o volume!</small></span><input type="checkbox" data-m="som" ${S.som ? "checked" : ""}></label>
-        <div class="provar">${[["suspense", "Suspense"], ["bicao", "Bicão"], ["para", "Paraquedista"], ["acertou", "Acertou"], ["errou", "Errou"], ["casa", "Da Casa"], ["tetra", "Casa venceu"], ["vilao", "Penetras venceram"], ["vixe", "Empate"], ["barraco", "Barraqueiro"], ["pave", "Tio do Pavê"]].map(([k, t]) => `<button class="ficha" data-a="ouvir" data-k="${k}">▶\uFE0E ${t}</button>`).join("")}</div></section>
+      <section class="papel"><label class="opcao" style="padding:0"><span>Som e suspense<small>Efeitos nas cartas, na eliminação e no fim da partida.</small></span><input type="checkbox" data-m="som" ${S.som ? "checked" : ""}></label>
+        <div class="provar">${[["carta", "Carta"], ["suspense", "Suspense"], ["bicao", "Bicão"], ["para", "Paraquedista"], ["acertou", "Acertou"], ["errou", "Errou"], ["casa", "Da Casa"], ["tetra", "Casa venceu"], ["vilao", "Penetras venceram"], ["vixe", "Empate"], ["barraco", "Barraqueiro"], ["pave", "Tio do Pavê"]].map(([k, t]) => `<button class="ficha" data-a="ouvir" data-k="${k}">▶\uFE0E ${t}</button>`).join("")}</div></section>
       <div class="pe">${podeSortear() ? "" : `<p class="centro">Marque pelo menos uma origem, um nível e uma categoria.</p>`}${botao("comecar", "Sortear palavras", "", podeSortear() ? "" : "disabled")}</div>`;
   },
 
@@ -234,7 +234,7 @@ function perguntar(titulo, texto, opcoes) {
 }
 function comecarRodada() { ir(S.P.coxinha !== undefined && S.P.js[S.P.coxinha].vivo ? "coxinha" : "falar"); }
 function sair(i, motivo) { tirarDaFesta(S.P, i, motivo); seguirSaidas(); }
-// escurece, a bateria toca e só depois aparece quem era
+// escurece, o coração acelera e só depois aparece quem era
 let relogio;
 function suspender() {
   ir("suspense"); Som.tocar("suspense");
@@ -244,7 +244,7 @@ function suspender() {
 function revelar() {
   clearTimeout(relogio); if (S.tela !== "suspense") return;
   const P = S.P, papel = P.js[S.saindo].papel, pave = S.saindo === P.pave && P.saidas[0].i === S.saindo && P.saidas[0].motivo === "voto";
-  Som.tocar(pave ? [papel, "pave"] : papel); vibrar({ bicao: [250, 60, 90, 60, 90, 60, 90], para: [0, 1500, 220], casa: [120] }[papel]);
+  Som.tocar(pave ? [papel, "pave"] : papel); vibrar({ bicao: [250, 60, 90, 60, 90, 60, 90], para: [0, 780, 160], casa: [120] }[papel]);
   document.body.dataset.cena = papel; ir("saida");
 }
 // mostra um eliminado por vez; depois resolve o barraco, a vitória ou a nova rodada
@@ -293,7 +293,7 @@ const ACOES = {
     S.P = novaPartida(nomes, q, S.especiais, sortearPalavras(S.cats, S.proprias, S.mem, S.origens, S.niveis), S.avs);
     S.vez = 0; S.voltou = false; ir("cartas");
   },
-  pegar(b) { if (pegarCarta(S.P, vezDe(), +b.dataset.k)) { delete S.pedido; ir("espiar"); } },
+  pegar(b) { if (pegarCarta(S.P, vezDe(), +b.dataset.k)) { delete S.pedido; ir("espiar"); if (S.som) Som.tocar("carta"); } },
   // anota em silêncio: a troca só acontece depois que todos viram, para ninguém saber quem pediu
   naoSei() { S.pedido = !S.pedido; ir("espiar", false); document.querySelector(".prato").style.animation = "none"; },
   proximo() {
@@ -384,8 +384,6 @@ document.addEventListener("visibilitychange", baixar);
 addEventListener("keydown", e => { const t = e.target.closest?.("[data-capa]"); if (t && (e.key === " " || e.key === "Enter")) { e.preventDefault(); abrir(t, true); } });
 addEventListener("keyup", baixar);
 addEventListener("contextmenu", e => { if (e.target.closest?.(".prato")) e.preventDefault(); });
-
-Som.carregar();
 
 /* ---------- aplicativo ---------- */
 let convite = null;
