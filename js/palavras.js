@@ -12,7 +12,8 @@
 
   Para acrescentar: escreva uma linha nova na categoria certa, com 2 ou mais palavras.
   Pessoas: use o nome completo, ou explique entre parênteses. Ex.: Marcos (goleiro).
-  Regra de ouro: QUALQUER dupla da linha precisa ser parecida, mas não igual.
+  Use palavras diretas (coisa, lugar, bicho, pessoa, ação), nunca frases ou situações.
+  Regra de ouro: QUALQUER dupla da linha precisa ser parecida, mas não a mesma coisa.
 */
 const BANCO = {
   doces: { nome: "Doces e sobremesas", texto: `
@@ -35,7 +36,7 @@ BR1: Broa de milho, Bolo de mandioca, Pamonha doce
 MU2: Tiramisù, Gelato, Panna cotta, Cannoli
 MU2: Macaron, Petit gateau, Crème brûlée, Profiteroles
 MU1: Cheesecake, Donut, Cupcake, Muffin
-MU2: Pastel de Belém, Pastel de nata, Toucinho do céu, Ovos moles
+MU2: Queijada, Pastel de nata, Toucinho do céu, Ovos moles
 AM1: Pavê, Mousse, Torta de limão, Torta holandesa, Torta de morango
 AM1: Pirulito, Bala, Chiclete, Jujuba, Pastilha
 AM1: Chocolate branco, Chocolate ao leite, Chocolate amargo
@@ -75,9 +76,9 @@ BR1: Marmita, Prato feito, Self-service, Rodízio
 BR1: Frango com quiabo, Frango a passarinho, Frango xadrez
 BR2: Leitão à pururuca, Lombo com tutu, Frango ao molho pardo
 BR3: Barreado, Arroz de cuxá, Pato no tucupi, Tacacá
-BR1: Carne de sol, Carne-seca, Charque, Paçoca de carne
+BR1: Carne de sol, Carne-seca, Paio, Paçoca de carne
 BR3: Sarapatel, Buchada de bode, Xinxim de galinha, Caruru
-BR1: Pastel com caldo de cana, X-salada de trailer, Pão com linguiça, Pão com mortadela
+BR1: Pão com salame, X-salada de trailer, Pão com linguiça, Pão com mortadela
 BR1: Sanduíche de pernil, Pão com ovo, Pão na chapa
 BR3: Ora-pro-nóbis, Taioba, Couve refogada, Jiló frito
 MU1: Pizza, Pizza de frigideira, Pão de pizza, Torta salgada
@@ -112,7 +113,7 @@ AM2: Amendoim, Castanha de caju, Castanha-do-pará, Pistache, Nozes
   feira: { nome: "Frutas, verduras e temperos", texto: `
 BR2: Maracujá, Cupuaçu, Graviola
 BR1: Caju, Acerola, Pitanga, Seriguela
-BR1: Abacaxi, Jaca, Fruta-do-conde, Pinha
+BR1: Abacaxi, Jaca, Fruta-do-conde, Jambo
 BR1: Pepino, Abobrinha, Chuchu, Quiabo, Maxixe
 BR1: Pimenta-do-reino, Pimenta malagueta, Colorau, Pimenta biquinho
 BR3: Pequi, Buriti, Baru, Guariroba
@@ -133,7 +134,7 @@ AM2: Brócolis, Couve-flor, Repolho
 AM1: Batata, Mandioca, Inhame, Batata-doce, Cará
 AM1: Tomate, Pimentão, Berinjela, Jiló
 AM1: Cebola, Alho, Cebolinha
-AM1: Salsinha, Coentro, Manjericão, Hortelã, Cheiro-verde
+AM1: Salsinha, Coentro, Manjericão, Hortelã, Erva-doce
 AM1: Sal, Açúcar, Fermento, Bicarbonato, Adoçante
 AM2: Canela, Cravo, Noz-moscada, Gengibre, Anis-estrelado
 AM3: Orégano, Folha de louro, Alecrim, Tempero pronto
@@ -179,7 +180,7 @@ MU1: Dinossauro, Dragão, Mamute
 MU2: Canguru, Diabo-da-tasmânia, Ornitorrinco, Dingo
 MU2: Chita, Hiena-malhada, Gnu, Suricato
 MU2: Orangotango, Lêmure, Babuíno, Mandril
-MU1: Tubarão-branco, Baleia-azul, Narval, Orca assassina
+MU1: Tubarão-branco, Baleia-azul, Narval, Cachalote
 MU1: Tiranossauro Rex, Velociraptor, Triceratops, Pterodátilo
 MU1: Husky siberiano, Pastor alemão, Labrador, Golden retriever
 AM1: Cachorro, Gato, Coelho, Hamster, Porquinho-da-índia
@@ -200,7 +201,7 @@ AM1: Tartaruga, Jabuti, Caracol, Tatu, Cágado
 AM1: Tubarão, Baleia, Golfinho, Orca, Arraia
 AM2: Polvo, Lula, Água-viva, Estrela-do-mar, Ouriço-do-mar
 AM2: Abelha, Vespa, Marimbondo, Besouro
-AM1: Formiga, Cupim de madeira, Saúva, Tanajura
+AM1: Formiga, Cupim (inseto), Saúva, Tanajura
 AM2: Barata, Grilo, Gafanhoto, Louva-a-deus, Traça
 AM1: Pernilongo, Mosca, Borrachudo, Mosquito da dengue
 AM2: Borboleta, Mariposa, Libélula, Joaninha, Bicho-da-seda
@@ -208,9 +209,9 @@ AM2: Aranha, Escorpião, Centopeia, Carrapato, Lacraia
 AM1: Rato, Gambá, Esquilo, Ratazana, Camundongo
 AM1: Flamingo, Garça, Cisne, Pavão
 AM1: Pulga, Piolho, Percevejo
-AM1: Poodle, Pinscher, Vira-lata, Salsicha basset, Pitbull
+AM1: Poodle, Pinscher, Vira-lata, Basset, Pitbull
 AM1: Veado, Rena, Cabrito
-AM3: Caranguejo-eremita, Camarão de aquário, Peixe-palhaço, Cavalo-marinho
+AM3: Caranguejo-eremita, Lagostim, Peixe-palhaço, Cavalo-marinho
 ` },
 
   casa: { nome: "Coisas de casa", texto: `
@@ -218,13 +219,13 @@ BR1: Garrafa térmica, Jarra, Filtro de barro, Moringa
 AM1: Sofá, Poltrona, Puff, Cadeira de balanço, Sofá-cama
 AM1: Cama, Rede, Colchão, Beliche, Berço
 AM1: Mesa, Escrivaninha, Bancada, Balcão, Mesinha de centro
-AM1: Cadeira, Banquinho, Banco de praça, Cadeira de praia, Cadeira de plástico
+AM1: Cadeira, Banquinho, Banco de praça, Cadeira de praia, Cadeirão
 AM1: Geladeira, Freezer, Frigobar, Isopor, Cervejeira
 AM1: Fogão, Forno, Micro-ondas, Churrasqueira, Air fryer
-AM1: Liquidificador, Batedeira, Espremedor elétrico, Processador de alimentos
+AM1: Liquidificador, Batedeira, Cafeteira, Processador
 AM1: Garfo, Faca, Colher, Colher de pau, Concha, Escumadeira
 AM1: Prato, Tigela, Bandeja, Travessa, Pires
-AM1: Copo, Xícara, Caneca, Taça, Copo descartável
+AM1: Copo, Xícara, Caneca, Taça, Cantil
 AM1: Panela, Frigideira, Panela de pressão, Caldeirão, Leiteira
 AM1: Vassoura, Rodo, Esfregão, Pá de lixo, Aspirador de pó, Mop
 AM2: Detergente, Sabão em pó, Água sanitária, Amaciante, Desinfetante, Lustra-móveis
@@ -232,10 +233,10 @@ AM1: Travesseiro, Almofada, Bicho de pelúcia
 AM1: Lençol, Cobertor, Edredom, Manta, Fronha
 AM1: Toalha de banho, Toalha de mesa, Pano de prato, Pano de chão, Toalha de rosto
 AM2: Cortina, Persiana, Toldo
-AM1: Tapete, Capacho, Carpete, Tapete de banheiro
+AM1: Tapete, Capacho, Carpete, Tatame
 AM1: Ventilador, Ar-condicionado, Leque, Aquecedor, Climatizador
 AM1: Lâmpada, Vela, Lanterna, Abajur, Lustre, Luminária
-AM1: Janela, Porta, Portão, Varanda, Sacada
+AM1: Janela, Porta, Portão, Varanda, Basculante
 AM1: Chuveiro, Banheira, Torneira, Mangueira, Ducha higiênica
 AM1: Vaso sanitário, Pia, Bidê, Tanque, Penico
 AM1: Sabonete, Xampu, Condicionador, Bucha de banho, Creme de barbear
@@ -249,60 +250,60 @@ AM1: Pregador, Cabide, Prendedor de cabelo, Clipe
 AM1: Chave, Cadeado, Fechadura, Maçaneta, Ferrolho
 AM1: Campainha, Interfone, Olho mágico, Alarme
 AM1: Relógio de parede, Despertador, Ampulheta, Cronômetro, Relógio de sol
-AM1: Balde, Bacia, Regador, Lixeira, Cesto de roupa
+AM1: Balde, Bacia, Regador, Lixeira, Cesto
 AM3: Abridor de latas, Saca-rolhas, Quebra-nozes, Abridor de garrafa
 AM2: Ralador, Descascador, Espremedor, Peneira
-AM1: Tupperware, Pote de sorvete, Marmiteira, Lancheira
-AM1: Fósforo, Isqueiro, Acendedor de fogão
+AM1: Tupperware, Pote, Marmiteira, Lancheira
+AM1: Fósforo, Isqueiro, Maçarico
 AM1: Escada, Elevador, Rampa, Escada rolante
 AM1: Telhado, Laje, Teto, Forro, Calha
 AM1: Sala, Quarto, Cozinha, Banheiro, Lavanderia
 AM1: Quintal, Garagem, Jardim, Terraço
-AM2: Tomada, Interruptor, Extensão, T de tomada
-AM1: Vaso de planta, Jarro de flores, Suculenta, Samambaia, Flor de plástico
-AM1: Controle remoto, Controle de videogame, Controle do portão
+AM2: Tomada, Interruptor, Extensão, Fusível
+AM1: Vaso de planta, Bonsai, Suculenta, Samambaia, Avenca
+AM1: Controle remoto, Controle de videogame, Chave do carro
 AM1: Durex, Fita crepe, Fita isolante, Cola
 AM1: Martelo, Marreta, Machado, Alicate, Picareta
 AM3: Prego, Parafuso, Tachinha, Alfinete
 AM2: Chave de fenda, Furadeira, Chave inglesa, Serrote
 AM2: Agulha, Linha, Botão, Zíper, Velcro
-AM1: Piscina de plástico, Boia, Mangueira de jardim, Bomba de encher, Prancha de piscina
-AM1: Rack da TV, Estante, Prateleira, Armário de cozinha, Gaveta
+AM1: Colete salva-vidas, Boia, Touca de natação, Nadadeira, Snorkel
+AM1: Rack, Estante, Prateleira, Armário de cozinha, Gaveta
 ` },
 
   roupas: { nome: "Roupas e acessórios", texto: `
 BR1: Chinelo, Sandália, Crocs, Pantufa
 BR1: Biquíni, Maiô, Canga, Saída de praia
 AM1: Camiseta, Regata, Camisa social, Camisa polo, Camisa de time
-AM1: Calça jeans, Legging, Moletom, Calça social, Calça de moletom
+AM1: Calça jeans, Legging, Moletom, Calça social, Calça cargo
 AM1: Bermuda, Short, Saia, Sunga
-AM1: Vestido, Macacão, Camisola, Jardineira, Vestido longo
+AM1: Vestido, Macacão, Camisola, Jardineira, Quimono
 AM1: Tênis, Chuteira, Sapato social, Bota, Mocassim
 AM1: Salto alto, Sapatilha, Plataforma, Tamanco
 AM1: Boné, Chapéu de palha, Gorro, Boina, Viseira, Bandana
 AM2: Óculos de sol, Óculos de grau, Lente de contato, Óculos de natação
 AM1: Brinco, Colar, Pulseira, Anel, Piercing, Tornozeleira
-AM1: Relógio de pulso, Relógio digital, Pulseira de corrida
+AM1: Relógio de pulso, Relógio digital, Relógio de bolso
 AM1: Mochila, Bolsa, Pochete, Mala, Sacola, Necessaire
 AM1: Carteira, Porta-moedas, Cofrinho, Porta-cartão
 AM2: Cinto, Suspensório, Gravata, Gravata-borboleta, Fivela
 AM2: Meia, Luva, Cachecol, Meia-calça
 AM1: Casaco, Jaqueta, Paletó, Colete, Blusa de frio
-AM1: Capa de chuva, Guarda-chuva, Bota de borracha, Sombrinha
-AM1: Pijama, Roupão, Ceroula, Robe
+AM1: Capa de chuva, Guarda-chuva, Bota de borracha, Poncho
+AM1: Pijama, Roupão, Ceroula, Samba-canção
 AM1: Batom, Gloss, Lápis de olho, Rímel, Blush, Sombra de olho
 AM1: Esmalte, Acetona, Lixa de unha, Unha postiça
-AM1: Perfume, Desodorante, Colônia, Talco, Água de cheiro
-AM1: Tatuagem, Tatuagem de chiclete, Pinta, Cicatriz
+AM1: Perfume, Desodorante, Colônia, Talco, Óleo corporal
+AM1: Tatuagem, Sarda, Pinta, Cicatriz
 AM1: Cabelo cacheado, Cabelo liso, Trança, Rabo de cavalo, Coque
-AM1: Barba, Bigode, Cavanhaque, Barba por fazer
+AM1: Barba, Bigode, Cavanhaque, Costeleta
 AM2: Peruca, Mega hair, Tiara, Laço de cabelo
 AM1: Uniforme, Fantasia, Terno, Jaleco, Beca
 AM1: Protetor solar, Hidratante, Bronzeador, Repelente
 ` },
 
   lugares: { nome: "Lugares", texto: `
-BR1: Shopping, Camelódromo, Loja de departamento, Brechó
+BR1: Shopping, Camelódromo, Galeria, Brechó
 BR1: Fazenda, Sítio, Chácara, Haras
 BR2: Floresta, Mangue, Cerrado, Caatinga
 MU1: Castelo, Palácio, Mansão, Torre
@@ -313,33 +314,33 @@ AM1: Escola, Faculdade, Creche, Cursinho, Autoescola
 AM1: Hospital, Posto de saúde, Farmácia, Laboratório, Clínica
 AM1: Igreja, Capela, Catedral, Mosteiro
 AM1: Cinema, Teatro, Circo, Casa de shows, Auditório
-AM1: Parque de diversões, Parque aquático, Pracinha, Parque ecológico
+AM1: Parque de diversões, Parque aquático, Pracinha, Mirante
 AM1: Restaurante, Lanchonete, Pizzaria, Churrascaria, Bar, Cafeteria
 AM1: Hotel, Pousada, Motel, Camping, Albergue, Resort
 AM1: Aeroporto, Rodoviária, Estação de trem, Porto, Heliporto
 AM1: Zoológico, Aquário, Pet shop, Fazendinha, Borboletário
 AM2: Museu, Biblioteca, Livraria, Galeria de arte, Planetário
-AM1: Academia, Quadra, Pista de caminhada, Academia da pracinha
+AM1: Academia, Quadra, Pista de caminhada, Ciclovia
 AM1: Banco, Lotérica, Caixa eletrônico, Correios
-AM1: Cemitério, Velório, Casa mal-assombrada
+AM1: Cemitério, Velório, Funerária
 AM1: Salão de beleza, Barbearia, Manicure, Spa
-AM1: Casa, Apartamento, Kitnet, República de estudantes, Sobrado
+AM1: Casa, Apartamento, Kitnet, Pensão, Sobrado
 AM1: Estádio, Ginásio, Pista de corrida, Arena de rodeio
 AM2: Montanha, Vulcão, Morro, Serra
-AM1: Ilha, Península, Praia deserta
+AM1: Ilha, Península, Arquipélago
 AM1: Posto de gasolina, Borracharia, Oficina mecânica, Lava-jato
 AM1: Delegacia, Fórum, Prefeitura, Cartório
 AM2: Ponte, Viaduto, Túnel, Passarela, Pinguela
-AM1: Balada, Barzinho, Karaokê, Boteco
+AM1: Balada, Pub, Karaokê, Boteco
 AM1: Escritório, Sala de reunião, Consultório
-AM2: Caverna, Mina, Porão, Gruta
-AM1: Sala de espera, Fila do banco, Recepção
+AM2: Caverna, Mina, Porão, Abismo
+AM1: Sala de espera, Guichê, Recepção
 ` },
 
   brasil: { nome: "Coisas do Brasil", texto: `
 BR1: Amazônia, Mata Atlântica, Pampa
 BR1: Saci-pererê, Curupira, Caipora, Boitatá
-BR2: Iara, Boto-cor-de-rosa, Cuca do folclore, Mula sem cabeça
+BR2: Iara, Boto-cor-de-rosa, Cuca, Mula sem cabeça
 BR1: Lobisomem, Vampiro, Bicho-papão, Homem do saco
 BR1: Carnaval, Festa junina, Réveillon, Rock in Rio
 BR1: Samba, Pagode, Forró, Sertanejo, Axé
@@ -347,58 +348,59 @@ BR1: Funk, Rap, Trap, Piseiro
 BR1: Capoeira, Frevo, Maracatu, Bumba meu boi
 BR2: Berimbau, Pandeiro, Cuíca, Atabaque
 BR1: Escola de samba, Bloco de rua, Trio elétrico, Micareta
-BR1: Fusca, Kombi, Opala, Brasília amarela, Chevette
+BR1: Fusca, Kombi, Opala, Brasília (carro), Chevette
 BR1: Havaianas, Rasteirinha, Sandália de couro
 BR1: Mineiro, Baiano, Carioca, Gaúcho, Paulista
-BR1: Jeitinho brasileiro, Gambiarra, Improviso
+BR1: Malandragem, Gambiarra, Improviso
 BR2: Real, Cruzeiro
 BR1: Pix, Boleto, Cheque, Cartão de crédito
 BR1: CPF, RG, CNH, Título de eleitor
+BR1: SUS, Detran, Receita Federal
 BR1: Jogo do bicho, Mega-Sena, Raspadinha da sorte, Bingo, Rifa
 BR2: Sertão, Agreste, Litoral, Interior
 BR2: Rio São Francisco, Rio Amazonas, Rio Tietê, Rio Doce
 BR2: Festival de Parintins, Oktoberfest de Blumenau, Festa do Peão de Barretos, São João de Caruaru
 BR3: Galo da Madrugada, Bloco das Carmelitas, Cordão da Bola Preta, Então Brilha
-BR2: Curral de boi, Casa de farinha, Alambique, Monjolo
+BR2: Curral, Casa de farinha, Alambique, Monjolo
 BR2: Vestido de chita, Chapéu de couro, Bombacha, Abadá
 BR1: Bolsa Família, FGTS, INSS, Seguro-desemprego
-BR1: Churrasco na laje, Feijoada de sábado, Roda de samba, Pelada de domingo
-BR1: Forró pé de serra, Baile funk, Vaquejada
+BR1: Quermesse, Gafieira, Roda de samba, Pelada
+BR1: Arraial, Baile funk, Vaquejada
 BR1: Capa de botijão, Pinguim de geladeira, Galo do tempo
 BR2: Usina de Itaipu, Rodovia Transamazônica, Ponte Rio-Niterói
 BR2: Mãe Menininha, Preto velho, Benzedeira, Pai de santo
-BR2: Nossa Senhora Aparecida, São Benedito, Santo Antônio casamenteiro
+BR2: Nossa Senhora Aparecida, São Benedito, Santo Antônio
 BR3: Negrinho do Pastoreio, Vitória-régia (lenda), Cobra Grande, Mapinguari
 ` },
 
   festas: { nome: "Festas e datas", texto: `
-BR1: Churrasco, Almoço de domingo, Piquenique, Rodízio de pizza
+BR1: Churrasco, Luau, Piquenique, Coquetel
 BR1: Balão de festa, Bexiga d'água, Balão junino, Balão de gás hélio
 BR1: Quadrilha, Pau de sebo, Correio elegante, Barraca do beijo
 MU1: Papai Noel, Coelhinho da Páscoa, Fada do Dente, Rei Mago
-MU1: Halloween, Sexta-feira 13, Noite de lua cheia
+MU1: Halloween, Sexta-feira 13, Baile de máscaras
 MU2: Dia de Ação de Graças, Dia de São Patrício, Dia dos Mortos no México, Ano-Novo Chinês
 MU3: Oktoberfest de Munique, Carnaval de Veneza, La Tomatina, Corrida de touros de Pamplona
 AM1: Natal, Ano-Novo, Páscoa, Amigo secreto
 AM1: Dia das Mães, Dia dos Pais, Dia das Crianças, Dia dos Avós
-AM1: Dia dos Namorados, Aniversário de namoro, Lua de mel
+AM1: Dia dos Namorados, Bodas de prata, Lua de mel
 AM1: Casamento, Noivado, Bodas de ouro, Chá de panela
 AM1: Aniversário, Festa surpresa, Festa de 15 anos, Formatura
 AM1: Chá de bebê, Chá revelação, Batizado, Primeira comunhão
 AM1: Árvore de Natal, Presépio, Pisca-pisca, Guirlanda
-AM1: Fogos de artifício, Bombinha, Rojão, Estrelinha de São João
+AM1: Fogos de artifício, Bombinha, Rojão, Traque
 AM1: Vela de aniversário, Bolo de aniversário, Chapéu de festa, Língua de sogra
-AM1: Presente, Cartão-presente, Lembrancinha, Cesta de café da manhã
-AM1: Convite, Lista de convidados, Confirmação de presença
+AM1: Presente, Cartão-presente, Lembrancinha, Cesta de Natal
+AM1: Convite, Pulseirinha, Ingresso
 AM1: Buquê, Aliança, Véu, Vestido de noiva
 AM1: Padrinho, Madrinha, Daminha, Pajem
 AM1: Noivo, Noiva, Celebrante
-AM1: DJ, Banda ao vivo, Caixinha de som, Karaokê em casa
-AM1: Discurso, Brinde, Parabéns pra você, Agradecimento
+AM1: DJ, Conjunto musical, Caixinha de som, Vitrola
+AM1: Discurso, Brinde, Aplauso, Homenagem
 ` },
 
   familia: { nome: "Família e pessoas", texto: `
-AM1: Mãe, Avó, Madrasta, Madrinha de batismo, Tia
+AM1: Mãe, Avó, Madrasta, Comadre, Tia
 AM1: Pai, Avô, Padrasto, Tio
 AM1: Sogra, Sogro, Cunhado, Genro, Nora
 AM1: Irmão, Primo, Melhor amigo, Vizinho, Meio-irmão
@@ -406,8 +408,8 @@ AM1: Filho único, Caçula, Irmão mais velho, Filho do meio
 AM1: Bebê, Criança, Adolescente, Recém-nascido
 AM1: Gêmeos, Trigêmeos, Sósia, Clone
 AM1: Namorado, Ficante, Marido, Pretendente
-AM1: Ex-namorado, Amor platônico, Paixão de infância
-AM2: Babá, Professora do maternal, Empregada doméstica, Avó coruja
+AM1: Ex-namorado, Amor platônico, Admirador secreto
+AM2: Babá, Merendeira, Empregada doméstica, Cuidadora
 AM1: Colega de trabalho, Chefe, Estagiário, Cliente
 AM1: Líder de grupo, Capitão de time, Síndico, Presidente
 AM1: Apelido, Sobrenome, Nome composto, Assinatura
@@ -423,22 +425,22 @@ AM1: Advogado, Juiz, Promotor, Delegado
 AM1: Pedreiro, Pintor de parede, Encanador, Eletricista, Marceneiro, Serralheiro
 AM1: Motorista de ônibus, Taxista, Motorista de aplicativo, Caminhoneiro
 AM1: Cozinheiro, Padeiro, Confeiteiro, Churrasqueiro, Pizzaiolo
-AM1: Garçom, Dono do bar, Atendente de lanchonete, Balconista
+AM1: Garçom, Barman, Atendente, Balconista
 AM1: Cabeleireiro, Barbeiro, Maquiador, Tatuador
 AM1: Cantor, Ator, Dançarino, Humorista, Compositor
 AM1: Jornalista, Fotógrafo, Radialista, Apresentador de TV, Repórter
 AM1: Youtuber, Blogueira, Influenciador, Tiktoker
 AM2: Programador, Hacker, Técnico de informática, Analista de sistemas
 AM3: Engenheiro, Arquiteto, Mestre de obras, Decorador
-AM1: Piloto de avião, Comissário de bordo, Astronauta, Paraquedista profissional
+AM1: Piloto de avião, Comissário de bordo, Astronauta, Controlador de voo
 AM2: Agricultor, Vaqueiro, Pescador, Jardineiro, Apicultor
-AM2: Psicólogo, Terapeuta, Coach, Conselheiro amoroso
+AM2: Psicólogo, Terapeuta, Coach, Psiquiatra
 AM1: Gari, Faxineiro, Zelador, Porteiro
 AM1: Palhaço, Mágico, Malabarista, Trapezista
 AM1: Detetive, Espião, Investigador, Perito, Agente secreto
 AM1: Costureira, Estilista, Alfaiate, Modelo
 AM1: Pintor de quadros, Escultor, Desenhista, Grafiteiro
-AM2: Padre de paróquia, Pastor, Freira, Papa
+AM2: Bispo, Pastor, Freira, Papa
 AM1: Prefeito, Vereador, Governador, Deputado
 AM3: Cientista, Astrônomo, Biólogo, Químico
 AM1: Salva-vidas, Professor de natação, Surfista, Mergulhador
@@ -450,20 +452,20 @@ BR1: Flamengo, Corinthians, Vasco, Palmeiras
 MU1: Judô, Karatê, Jiu-jitsu, Taekwondo
 MU2: Golfe, Beisebol, Hóquei no gelo
 MU1: Copa do Mundo, Olimpíadas, Libertadores, Brasileirão
-MU1: Fórmula 1, Kart, Rali, Corrida de caminhão
+MU1: Fórmula 1, Kart, Rali, Arrancada
 AM1: Futebol, Futsal, Futebol de areia, Futebol americano, Futevôlei
 AM1: Vôlei, Basquete, Handebol, Vôlei de praia
-AM2: Tênis (esporte), Pingue-pongue, Peteca de quadra, Frescobol
+AM2: Tênis (esporte), Pingue-pongue, Squash, Frescobol
 AM1: Natação, Hidroginástica, Nado sincronizado, Polo aquático
 AM1: Boxe, MMA, Muay thai, Luta livre
-AM1: Corrida, Caminhada, Maratona, Marcha atlética, Corrida de obstáculos
+AM1: Corrida, Caminhada, Maratona, Marcha atlética, Revezamento
 AM1: Skate, Patins, Patinete, Longboard
-AM1: Surfe, Caiaque, Esqui, Prancha de isopor
-AM1: Ciclismo, Motocross, Bicicross, Trilha de bicicleta
+AM1: Surfe, Caiaque, Esqui, Bodyboard
+AM1: Ciclismo, Motocross, Bicicross, Triatlo
 AM1: Musculação, Crossfit, Zumba, Aeróbica
 AM1: Ioga, Pilates, Meditação, Alongamento
 AM3: Ginástica artística, Balé, Ginástica rítmica, Trampolim
-AM2: Paraquedas, Asa-delta, Voo de balão, Bungee jump
+AM2: Paraquedas, Asa-delta, Parapente, Bungee jump
 AM3: Escalada, Rapel, Trilha, Tirolesa
 AM1: Sinuca, Boliche, Bocha, Totó
 AM1: Goleiro, Atacante, Zagueiro, Lateral
@@ -481,24 +483,24 @@ AM1: Bola de futebol, Bola de vôlei, Bola de basquete, Peteca
 
   brincadeiras: { nome: "Jogos e brincadeiras", texto: `
 BR1: Pega-pega, Esconde-esconde, Polícia e ladrão, Pique-bandeira
-BR1: Queimada, Taco, Futebol de rua
+BR1: Queimada, Taco, Barra-manteiga
 BR1: Amarelinha, Pular corda, Elástico, Pula-sela
 BR1: Pião, Ioiô, Bolinha de gude, Bilboquê
 BR1: Truco, Buraco, Pôquer, Paciência, Pife
-BR1: Par ou ímpar, Cara ou coroa, Jokenpô, Tirar no palitinho
-MU1: Lego, Quebra-cabeça, Cubo mágico, Blocos de montar
+BR1: Par ou ímpar, Cara ou coroa, Jokenpô, Zerinho ou um
+MU1: Lego, Quebra-cabeça, Cubo mágico, Pinos mágicos
 MU1: Super Mario, Sonic, Pac-Man, Donkey Kong
 MU1: Minecraft, Roblox, Fortnite, Free Fire
 MU1: FIFA, PES, Brasfoot, Futebol de botão
-MU1: PlayStation, Xbox, Nintendo, Super Nintendo
+MU1: PlayStation, Xbox, Nintendo, Mega Drive
 MU1: Candy Crush, Tetris, Campo minado, Jogo da cobrinha
-MU1: Tamagotchi, Bichinho virtual, Pokémon, Digimon
+MU1: Tamagotchi, Furby, Pokémon, Digimon
 MU2: Zelda, Mega Man, Street Fighter, Mortal Kombat
 MU1: GTA, Call of Duty, Counter-Strike, Resident Evil, God of War
 MU2: League of Legends, Valorant, Dota, Overwatch
 MU2: Guitar Hero, Just Dance, Rock Band, Wii Sports
 MU1: Among Us, Fall Guys, Brawl Stars, Clash Royale
-AM1: Pipa, Aviãozinho de papel, Balão de ar, Cata-vento
+AM1: Pipa, Aviãozinho de papel, Bolha de sabão, Cata-vento
 AM1: Boneca, Ursinho, Boneco de ação, Fantoche, Casinha de boneca
 AM2: Carrinho de controle remoto, Autorama, Carrinho de rolimã, Ferrorama
 AM1: Dominó, Baralho, Dama, Xadrez, Ludo
@@ -511,11 +513,11 @@ AM1: Batata quente, Dança das cadeiras, Estátua, Morto-vivo
 AM1: Telefone sem fio, Passa anel, O mestre mandou
 AM1: Escorregador, Balanço, Gangorra, Gira-gira
 AM1: Pula-pula, Piscina de bolinhas, Castelo inflável, Tobogã
-AM1: Montanha-russa, Roda-gigante, Barco viking, Elevador que cai
+AM1: Montanha-russa, Roda-gigante, Barco viking, Kamikaze
 AM1: Carrossel, Carrinho bate-bate, Trem fantasma, Xícara maluca
-AM1: Massinha, Geleca, Argila, Areia de brincar
+AM1: Massinha, Geleca, Argila, Slime
 AM1: Castelo de areia, Boneco de neve, Barquinho de papel
-AM1: Álbum de figurinhas, Coleção de moedas, Coleção de selos, Tazo
+AM1: Álbum de figurinhas, Bafo, Carta de Pokémon, Tazo
 ` },
 
   telas: { nome: "Filmes, séries e TV", texto: `
@@ -626,7 +628,7 @@ MU2: Michael Myers, Pennywise, Ghostface, Leatherface
   musica: { nome: "Música", texto: `
 BR1: Bossa nova, MPB, Choro, Jazz
 MU1: Rock, Heavy metal, Punk, Reggae
-MU2: Tango argentino, Flamenco, Dança do ventre, Balé russo
+MU2: Tango argentino, Flamenco, Dança do ventre, Balé clássico
 MU3: Harpa celta, Gaita de foles, Castanholas, Cítara
 MU2: K-pop, Reggaeton, Country, Hip hop
 AM2: Violão, Guitarra, Cavaquinho, Viola caipira, Banjo
@@ -640,82 +642,81 @@ AM1: Disco de vinil, Fita cassete, CD, Pen drive
 AM1: Spotify, Rádio, MP3, Walkman
 AM1: Show, Festival, Ensaio, Serenata
 AM3: Coral, Banda, Orquestra, Fanfarra
-AM1: Hino Nacional, Parabéns, Cantiga de roda, Música de ninar
+AM1: Hino Nacional, Parabéns pra Você, Cantiga de roda, Música de ninar
 AM3: Valsa, Tango, Bolero, Salsa (dança)
 ` },
 
   tecnologia: { nome: "Tecnologia", texto: `
-BR1: Grupo da família, Grupo do condomínio, Grupo do trabalho
 AM1: WhatsApp, Telegram, SMS, E-mail
 AM1: Instagram, Facebook, TikTok, Orkut, Twitter
 AM1: Celular, Tablet, Notebook, Computador, Relógio inteligente
-AM1: Mouse, Teclado de computador, Controle de jogo
-AM1: Selfie, Foto 3x4, Foto de família, Print da tela
+AM1: Mouse, Teclado de computador, Joystick
+AM1: Selfie, Foto 3x4, Retrato, Print
 AM1: Figurinha de WhatsApp, Emoji, GIF, Meme
-AM1: Áudio de WhatsApp, Ligação, Chamada de vídeo, Recado na caixa postal
+AM1: Áudio de WhatsApp, Ligação, Chamada de vídeo, Caixa postal
 AM1: Wi-Fi, Bluetooth, Dados móveis, 5G
 AM1: Carregador, Carregador portátil, Pilha, Cabo USB
 AM1: Senha, Impressão digital, Reconhecimento facial
 AM1: Google, Wikipédia, Enciclopédia, ChatGPT
 AM1: Uber, iFood, Airbnb, Mercado Livre
-AM1: Tinder, Bate-papo UOL, Correio do amor
+AM1: Tinder, Bate-papo UOL, Badoo
 AM2: Televisão, Telão, Monitor de computador, Tela de cinema
 AM1: Impressora, Xerox, Fax, Máquina de escrever
-AM1: Telefone fixo, Orelhão, Celular tijolão, Oktok, Telefone de latinha
+AM1: Telefone fixo, Orelhão, Celular tijolão, Oktok, Pager
 AM1: Drone, Robô, Helicóptero de brinquedo, Robô aspirador
-AM2: Vírus de computador, Golpe na internet, Propaganda no e-mail, Conta invadida
+AM2: Vírus de computador, Antivírus, Spam, Firewall
 AM1: Alexa, Siri, GPS, Waze
 AM1: Stories, Live, Reels, Status do WhatsApp
 AM1: Curtida, Comentário, Compartilhamento, Seguidor
 AM1: Capinha, Película, Suporte de celular
-AM1: Câmera fotográfica, Câmera do computador, Filmadora, Câmera de segurança
+AM1: Câmera fotográfica, Webcam, Filmadora, Câmera de segurança
 ` },
 
   transporte: { nome: "Transportes", texto: `
 MU1: Ferrari, Lamborghini, Porsche, Limusine
 AM1: Carro, Moto, Caminhonete, Van, Buggy
 AM1: Ônibus, Metrô, Trem, Bonde, Micro-ônibus
-AM1: Bicicleta, Triciclo, Monociclo, Bicicleta elétrica, Carrinho de pedal
+AM1: Bicicleta, Triciclo, Monociclo, Bicicleta elétrica, Patinete elétrico
 AM1: Avião, Helicóptero, Balão, Foguete, Jatinho, Planador
 AM1: Navio, Lancha, Canoa, Jangada, Jet ski, Veleiro
 AM1: Caminhão, Carreta, Trator, Retroescavadeira, Caminhão-pipa
 AM1: Ambulância, Viatura, Carro de bombeiros, Carro-forte
-AM1: Táxi, Carona, Mototáxi, Carro alugado
+AM1: Táxi, Carona, Mototáxi, Van escolar
 AM1: Carroça, Charrete, Carro de boi, Trenó
 AM1: Pneu, Volante, Freio, Embreagem
 AM1: Cinto de segurança, Airbag, Capacete, Cadeirinha de bebê
 AM1: Semáforo, Faixa de pedestre, Placa de pare, Lombada
 AM1: Multa, Pedágio, Blitz, IPVA
-AM1: Engarrafamento, Buraco na rua, Desvio, Rotatória
+AM1: Engarrafamento, Acostamento, Desvio, Rotatória
 AM1: Gasolina, Etanol, Diesel, Carro elétrico
 AM1: Passagem, Passaporte, Cartão de embarque, Vale-transporte
-AM1: Rodovia, Avenida, Rua de terra, Beco
+AM1: Rodovia, Avenida, Ladeira, Beco
 AM2: Submarino, Iate, Navio de cruzeiro, Balsa
 AM1: Buzina, Sirene, Seta, Farol
 ` },
 
   escola: { nome: "Escola e trabalho", texto: `
-BR1: Enem, Vestibular, Concurso público, Prova da autoescola
+BR1: Enem, Vestibular, Concurso público, Encceja
 BR1: Salário, Décimo terceiro, Férias, Vale-refeição
 AM1: Lápis, Caneta, Lapiseira, Giz de cera, Canetinha, Marca-texto
 AM1: Borracha, Branquinho, Apontador
 AM1: Caderno, Agenda, Livro, Bloco de notas, Fichário
 AM3: Régua, Esquadro, Transferidor, Fita métrica
 AM1: Tesoura, Estilete, Grampeador, Furador
-AM1: Lousa, Quadro branco, Cartaz, Mural
+AM1: Quadro-negro, Quadro branco, Cartaz, Mural
 AM2: Matemática, Física, Química, Estatística, Biologia
 AM1: História, Geografia, Filosofia, Sociologia
 AM2: Português, Inglês, Espanhol, Redação
-AM1: Educação física, Recreio, Aula vaga, Excursão
-AM1: Prova, Trabalho em grupo, Seminário, Lição de casa
-AM1: Cola na prova, Recuperação, Nota vermelha, Repetir de ano
+AM1: Educação física, Recreio, Gincana, Excursão
+AM1: Prova, Simulado, Seminário, Lição de casa
+AM1: Reprovação, Recuperação, Suspensão, Advertência
 AM1: Diploma, Certificado, Boletim, Currículo
 AM1: Reunião, Entrevista de emprego, Palestra, Treinamento
 AM1: Hora extra, Feriado, Folga, Fim de semana
-AM1: Crachá, Uniforme da firma, Cartão de ponto
+AM1: Crachá, Holerite, Cartão de ponto
 AM1: Dicionário, Atlas, Gibi, Revista, Jornal
 AM1: Calculadora, Ábaco, Tabuada, Planilha
-AM1: Formatura da escola, Feira de ciências, Festa da escola, Olimpíada de matemática
+AM1: Colação de grau, Feira de ciências, Sarau, Olimpíada de matemática
 AM1: Merenda, Cantina, Refeitório, Bandejão
 ` },
 
@@ -727,7 +728,7 @@ AM1: Vento, Furacão, Tornado, Brisa
 AM1: Verão, Inverno, Outono, Primavera
 AM1: Manhã, Madrugada, Entardecer, Meia-noite
 AM2: Arco-íris, Eclipse, Pôr do sol, Lua cheia
-AM2: Terremoto, Tsunami, Vulcão em erupção, Avalanche
+AM2: Terremoto, Tsunami, Enchente, Avalanche
 AM1: Rosa, Girassol, Margarida, Orquídea, Tulipa, Lírio
 AM3: Cacto, Babosa, Espada-de-são-jorge, Comigo-ninguém-pode
 AM2: Ipê, Mangueira (árvore), Coqueiro, Pinheiro, Bananeira
@@ -766,13 +767,13 @@ AM1: Curativo, Gesso, Pontos, Faixa
 AM1: Comprimido, Xarope, Pomada, Colírio
 AM1: Muleta, Cadeira de rodas, Bengala, Andador
 AM1: Termômetro, Estetoscópio, Balança, Medidor de pressão
-AM1: Espinha, Cravo no nariz, Verruga, Calo
-AM1: Roncar, Falar dormindo, Sonambulismo, Insônia
-AM1: Aparelho nos dentes, Dentadura, Dente de ouro, Clareamento
+AM1: Espinha, Cravo (pele), Verruga, Calo
+AM1: Ronco, Pesadelo, Sonambulismo, Insônia
+AM1: Aparelho dentário, Dentadura, Canal (dente), Clareamento
 AM1: Lágrima, Saliva, Remela, Catarro
-AM2: Cãibra, Torcicolo, Torção no pé
+AM2: Cãibra, Torcicolo, Distensão
 AM2: Massagem, Fisioterapia, Acupuntura, Quiropraxia
-AM1: Consulta médica, Consulta no dentista, Exame de vista, Raio X
+AM1: Check-up, Ultrassom, Exame de vista, Raio X
 ` },
 
   vida: { nome: "Ações", texto: `
@@ -784,7 +785,7 @@ AM1: Correr, Andar, Pular, Engatinhar, Rastejar
 AM1: Fofoca, Segredo, Mentira, Boato
 AM1: Pegadinha, Piada, Trote, Zoeira
 AM1: Ressaca, Enjoo, Tontura
-AM1: Dieta, Jejum, Regime
+AM1: Dieta, Jejum, Lanche
 AM1: Nadar, Boiar, Mergulhar
 AM1: Cantada, Elogio, Indireta, Paquera
 AM1: Espirrar, Tossir, Bocejar, Soluçar
@@ -804,7 +805,7 @@ AM1: Escrever, Digitar, Rabiscar, Assinar
 AM1: Ler, Estudar, Decorar, Pesquisar
 AM1: Costurar, Bordar, Tricotar, Remendar
 AM1: Plantar, Regar, Colher, Podar
-AM1: Cavar, Furar, Enterrar, Escavar
+AM1: Cavar, Furar, Enterrar, Tapar
 AM1: Empurrar, Puxar, Arrastar, Carregar
 AM1: Jogar, Arremessar, Chutar, Rebater
 AM1: Abrir, Fechar, Trancar, Destrancar
@@ -812,13 +813,13 @@ AM1: Subir, Descer, Escalar, Escorregar
 AM1: Comer, Mastigar, Engolir, Lamber
 AM1: Soprar, Sugar, Respirar, Suspirar
 AM1: Cortar, Rasgar, Quebrar, Amassar
-AM1: Colar, Grudar, Amarrar, Prender
-AM1: Pintar, Colorir, Contornar, Apagar
+AM1: Colar, Parafusar, Amarrar, Prender
+AM1: Pintar, Esboçar, Contornar, Apagar
 AM1: Ensinar, Explicar, Treinar, Corrigir
 AM1: Perguntar, Responder, Conversar, Discutir
 AM1: Elogiar, Criticar, Xingar, Reclamar
 AM1: Esconder, Procurar, Achar, Perder
-AM1: Ganhar, Vencer, Empatar, Desistir
+AM1: Ganhar, Competir, Empatar, Desistir
 AM1: Emprestar, Doar, Devolver, Roubar
 AM1: Esperar, Atrasar, Adiar, Cancelar
 AM1: Acordar, Levantar, Espreguiçar, Madrugar
@@ -845,18 +846,18 @@ AM1: Ciúme, Inveja, Desconfiança
 AM1: Fome, Sede, Gula
 AM1: Sorte, Azar, Destino, Coincidência
 AM1: Coragem, Ousadia, Teimosia, Determinação
-AM1: Infância, Adolescência, Vida adulta, Terceira idade
-AM1: Passado, Futuro, Hoje em dia, Para sempre
+AM1: Infância, Adolescência, Maturidade, Terceira idade
+AM1: Passado, Futuro, Presente (tempo), Eternidade
 AM1: Céu, Paraíso, Inferno
 AM1: Anjo, Fada, Gênio da lâmpada, Duende
 AM1: Bruxa, Feiticeiro, Vidente, Cartomante
 AM1: Fantasma, Zumbi, Múmia, Caveira
-AM2: Sereia, Unicórnio, Cavalo de asas
+AM2: Sereia, Unicórnio, Pégaso
 AM1: Signo, Tarô, Horóscopo, Mapa astral
-AM1: Promessa, Juramento, Aposta, Promessa de Ano-Novo
+AM1: Promessa, Juramento, Aposta, Compromisso
 AM1: Herança, Prêmio da loteria, Tesouro, Fortuna
-AM1: Tempo livre, Aposentadoria, Férias prolongadas
-AM1: Milagre, Mágica, Coincidência incrível
+AM1: Lazer, Aposentadoria, Descanso
+AM1: Milagre, Mágica, Truque
 ` },
 
   mundo: { nome: "Viagens", texto: `
@@ -866,8 +867,8 @@ MU2: Monte Everest, Monte Fuji
 MU2: Mona Lisa, A Última Ceia, O Grito, Noite Estrelada
 MU3: Disneylândia Paris, Legoland, Six Flags, Europa-Park
 MU1: Dólar, Euro, Libra esterlina, Peso argentino, Iene
-MU2: Passaporte europeu, Visto americano, Green card, Alfândega
-AM1: Mala extraviada, Mala de mão, Mochilão
+MU2: Embaixada, Visto americano, Green card, Alfândega
+AM1: Mala de rodinhas, Mala de mão, Mochilão
 AM2: Mapa, Bússola, Globo terrestre, Placa de estrada
 AM1: Barraca de camping, Saco de dormir, Fogueira, Colchão inflável
 AM1: Lembrança de viagem, Ímã de geladeira, Cartão-postal, Chaveiro
@@ -879,28 +880,28 @@ AM1: Dinheiro, Moeda, Cédula, Ficha de fliperama
 AM1: Sacola plástica, Caixa de papelão, Saco de lixo, Embrulho
 AM2: Binóculo, Telescópio, Lupa, Microscópio
 AM2: Corda, Barbante, Corrente, Arame, Cadarço
-AM1: Lata, Garrafa, Pote de vidro, Galão, Balde de tinta
+AM1: Lata, Garrafa, Pote de vidro, Galão, Tonel
 AM1: Guarda-sol, Barraca de praia, Caixa térmica, Esteira de praia
 AM1: Bengala doce, Cajado, Varinha mágica, Espada
 AM2: Rede de pesca, Vara de pesca, Anzol, Isca
-AM1: Coleira, Focinheira, Casinha de cachorro, Aquário de casa
-AM1: Ração, Petisco de cachorro, Osso, Areia de gato
+AM1: Coleira, Focinheira, Casinha de cachorro, Gaiola
+AM1: Ração, Petisco, Osso, Areia de gato
 AM2: Mamadeira, Chupeta, Fralda, Carrinho de bebê
 AM1: Cola quente, Super Bonder, Cola branca, Fita dupla face
 AM1: Incenso, Bom Ar, Vela perfumada, Naftalina
-AM1: Placa de vende-se, Outdoor, Panfleto, Faixa na rua
+AM1: Banner, Outdoor, Panfleto, Letreiro
 AM1: Envelope, Selo, Carta, Encomenda
-AM1: Bandeira do Brasil, Bandeira de time, Bandeirinha de festa junina
-AM2: Saco de pancada, Almofada de alfinetes, Boneco João-bobo
-AM1: Extintor, Hidrante, Saída de emergência
+AM1: Bandeira do Brasil, Bandeira de time, Flâmula
+AM2: Saco de pancada, Boneco de posto, Boneco João-bobo
+AM1: Extintor, Hidrante, Alarme de incêndio
 AM1: Coroa, Capacete de viking, Auréola, Chapéu de mágico
 AM1: Óculos 3D, Óculos de realidade virtual, Máscara de mergulho
 AM1: Carrinho de mão, Carrinho de supermercado, Carrinho de feira
 AM2: Enxada, Pá, Foice, Rastelo
 AM1: Botijão de gás, Galão de água, Barril de chope
 AM1: Cadeira de escritório, Cadeira gamer, Cadeira do dentista
-AM1: Estátua de praça, Anão de jardim, Espantalho, Manequim
-AM1: Álbum de fotos, Diário, Caixa de lembranças, Carta antiga, Vídeo antigo
+AM1: Busto, Anão de jardim, Espantalho, Manequim
+AM1: Álbum de fotos, Diário, Porta-joias, Pergaminho, Cápsula do tempo
 ` },
 
   jogadores: { nome: "Craques do esporte", texto: `
@@ -1317,7 +1318,7 @@ BR2: Dia do Fico, Lei Áurea, Lei do Ventre Livre, Grito do Ipiranga
 BR2: Pau-brasil, Capitanias hereditárias, Quinto do ouro, Derrama
 BR2: Tupinambás, Guaranis, Yanomamis, Pataxós
 BR3: Hino da Independência, Bandeira Imperial, Coroa de Dom Pedro II, Museu do Ipiranga
-BR2: Cédula de cruzado novo, Congelamento de preços, Confisco da poupança, Fila da carne
+BR2: Cédula de cruzado novo, Congelamento de preços, Confisco da poupança, Cruzado (moeda)
 ` },
 
   politicos: { nome: "Políticos", texto: `
