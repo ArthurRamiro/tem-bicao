@@ -1,0 +1,169 @@
+/* Mesa de jogo à noite: fundo profundo com luz de cima, vidro, dourado e cartas de marfim.
+   Cada momento troca a cor da luz pelo data-tema do <body>. */
+@font-face { font-family: Sansita; src: url(../fontes/sansita.woff2) format("woff2"); font-weight: 300 900; font-display: swap }
+@font-face { font-family: Asap; src: url(../fontes/asap.woff2) format("woff2"); font-weight: 100 900; font-display: swap }
+:root {
+  color-scheme: dark;
+  --ouro: #f6c945; --tinta: #1b1a26; --marfim: #fffaf0; --vermelho: #b3261a;
+  --vidro: rgba(255,255,255,.08); --fio: rgba(255,255,255,.14); --fraco: rgba(255,255,255,.76);
+  --onda: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 48' fill='none' stroke='%23fff' stroke-width='5'%3E%3Cpath d='M0 12c20-15 40-15 60 0s40 15 60 0M0 36c20 15 40 15 60 0s40-15 60 0'/%3E%3C/svg%3E");
+}
+body { --luz: #147a55; --meio: #0c4632; --base: #062119 }
+body[data-tema=mesa] { --luz: #2a63cf; --meio: #123a86; --base: #081a42 }
+body[data-tema=voto], body[data-tema=bicao] { --luz: #cc4430; --meio: #8a2417; --base: #3a0d0a }
+body[data-tema=casa] { --luz: #1fa56c; --meio: #0f6a45; --base: #06291c }
+body[data-tema=para] { --luz: #3f86ee; --meio: #1b4da6; --base: #0a1f4a }
+* { box-sizing: border-box; min-width: 0 }
+body { margin: 0; min-height: 100dvh; color: #fff; font: 17px/1.5 Asap, system-ui, sans-serif; background: var(--base); overflow-x: clip; -webkit-tap-highlight-color: transparent }
+#fundo { position: fixed; inset: 0; z-index: -1; background: radial-gradient(120% 62% at 50% -6%, var(--luz), var(--meio) 48%, var(--base) 100%) }
+#fundo::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; background: var(--onda) center bottom/120px 48px; opacity: .05; -webkit-mask: linear-gradient(transparent, #000); mask: linear-gradient(transparent, #000) }
+h1, h2, h3 { line-height: 1.08; margin: 0; text-wrap: balance } h1 { font: 800 36px/1.08 Sansita, Georgia, serif } h1 + p { margin-top: 8px } h2 { font-size: 21px; font-weight: 700 } h3 { font-size: 17px; font-weight: 650 } p { margin: 0 }
+button, input { font: inherit; color: inherit }
+button { cursor: pointer; touch-action: manipulation }
+:focus-visible { outline: 3px solid var(--ouro); outline-offset: 3px }
+
+#app { position: relative; min-height: 100dvh; max-width: 520px; margin: auto; padding: max(14px, env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 16px }
+.topo { display: flex; justify-content: space-between; align-items: center; min-height: 44px; gap: 12px; font-weight: 600 }
+.link { background: none; border: 0; min-height: 44px; padding: 0 2px; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(255,255,255,.4); text-underline-offset: 5px }
+.pe { margin-top: auto; position: sticky; bottom: 0; z-index: 2; display: grid; gap: 10px; padding: 20px 0 max(8px, env(safe-area-inset-bottom)) }
+body:is([data-tela=jogadores], [data-tela=montar], [data-tela=falar], [data-tela=votar], [data-tela=empate], [data-tela=barraco]) .pe { margin-inline: -18px; padding-inline: 18px; background: linear-gradient(transparent, var(--base) 26px) }
+.botao { min-height: 58px; border: 0; border-radius: 18px; background: linear-gradient(#ffe08a, var(--ouro) 45%, #e9ad22); color: var(--tinta); font-size: 19px; font-weight: 750; line-height: 1.15; padding: 10px 18px; box-shadow: 0 12px 28px -8px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.7); transition: transform .12s, filter .12s }
+.botao:active { transform: scale(.975); filter: brightness(.94) }
+.botao.dois { background: var(--vidro); color: #fff; box-shadow: inset 0 0 0 1px var(--fio) }
+.botao:disabled { background: rgba(255,255,255,.12); color: rgba(255,255,255,.72); box-shadow: inset 0 0 0 1px var(--fio); cursor: default }
+.boneco { display: block; width: 100% }
+.avatar { display: block; width: 46px; height: 46px; border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,.3), inset 0 0 0 1px rgba(255,255,255,.25); flex: none }
+.avatar text { fill: #fff; font-family: Asap, system-ui, sans-serif; font-weight: 600 }
+.papel { background: var(--vidro); border: 1px solid var(--fio); border-radius: 22px; padding: 16px }
+.centro { text-align: center }
+
+/* abertura */
+.abertura { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px }
+.leque { position: relative; width: 100%; max-width: 380px; flex: 1 1 300px; min-height: 210px; max-height: 420px; --w: min(32vw, 19dvh, 148px) }
+.leque::before { content: ""; position: absolute; inset: 0; background: radial-gradient(closest-side, rgba(246,201,69,.3), transparent) }
+.amostra { position: absolute; left: 50%; top: 54%; width: var(--w); aspect-ratio: 5/7; margin: calc(var(--w) * -.7) 0 0 calc(var(--w) * -.5); border-radius: calc(var(--w) * .11); background: linear-gradient(160deg, #fffdf8, #f3e7cd); color: var(--tinta); box-shadow: 0 24px 40px -14px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.9); display: grid; place-items: center }
+.amostra::before { content: ""; position: absolute; inset: 6%; border: 1px solid rgba(176,130,30,.45); border-radius: calc(var(--w) * .07) }
+.amostra b { font: 800 calc(var(--w) * .185)/1 Sansita, serif }
+.amostra i { position: absolute; left: 12%; top: 9%; width: 8%; aspect-ratio: 1; background: #12905a; transform: rotate(45deg) } .amostra i:last-child { left: auto; top: auto; right: 12%; bottom: 9% }
+.esq { transform: translate(-86%, 7%) rotate(-10deg); animation: abre-e .7s cubic-bezier(.2,1,.3,1) } .dir { transform: translate(86%, 7%) rotate(10deg); animation: abre-d .7s cubic-bezier(.2,1,.3,1) }
+.meio { scale: 1.12; animation: sobe .7s cubic-bezier(.2,1,.3,1) } .meio b { color: var(--vermelho) } .meio i { background: var(--vermelho) } .meio i:first-child { display: none }
+@keyframes abre-e { from { transform: none } } @keyframes abre-d { from { transform: none } } @keyframes sobe { from { transform: translateY(24px); opacity: 0 } }
+.chapeu { position: absolute; width: 88%; left: 6%; top: -19%; transform: rotate(-7deg); filter: drop-shadow(0 7px 7px rgba(0,0,0,.35)) } .bigode { position: absolute; width: 46%; left: 27%; top: 61% }
+.marca { font-size: clamp(50px, 16.500vw, 76px); font-weight: 900; line-height: 1; letter-spacing: -.01em; padding: 4px 8px 8px; background: linear-gradient(#fffdf5 25%, #ffe08a 60%, #f0b52c); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 8px 16px rgba(0,0,0,.45)); white-space: nowrap }
+.abertura > p { font-size: 19px; line-height: 1.4; color: rgba(255,255,255,.86); margin: 0 }
+.entrada { width: 100%; display: grid; gap: 12px; padding: 14px 0 6px; margin-top: auto } .atalhos { display: flex; justify-content: center; gap: 28px }
+
+/* origem das palavras */
+.total { flex: none !important; font-weight: 650; color: var(--ouro) }
+.origens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px }
+.origens button { border: 0; border-radius: 16px; background: rgba(0,0,0,.2); box-shadow: inset 0 0 0 1px var(--fio); padding: 12px 6px 11px; display: grid; justify-items: center; align-content: start; gap: 4px; line-height: 1.2; transition: background .15s, box-shadow .15s }
+.origens svg { width: 38px } .origens b { font-size: 17px; font-weight: 700 } .origens small { font-size: 13px; color: var(--fraco) }
+.origens button[aria-pressed=true] { background: rgba(246,201,69,.17); box-shadow: inset 0 0 0 2px var(--ouro) } .origens button[aria-pressed=false] svg { filter: grayscale(1); opacity: .6 }
+
+/* listas */
+.lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px }
+.lista li { display: flex; align-items: center; gap: 6px; background: var(--vidro); box-shadow: inset 0 0 0 1px var(--fio); border-radius: 18px; padding: 5px 7px }
+.papel .lista li { padding-left: 14px }
+.rosto { border: 0; background: none; padding: 0; border-radius: 50% }
+.lista input { flex: 1; border: 0; background: none; min-height: 48px; font-size: 18px; font-weight: 600; outline-offset: -3px; border-radius: 10px; padding: 0 8px } ::placeholder { color: rgba(255,255,255,.6) }
+.icone { border: 0; background: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; flex: none; color: rgba(255,255,255,.8) } .icone svg { width: 21px } .icone:disabled { opacity: .25 }
+.mais { min-height: 54px; border: 1.500px dashed rgba(255,255,255,.4); border-radius: 18px; background: none; font-weight: 650; font-size: 17px }
+.linha { display: flex; align-items: center; gap: 12px; justify-content: space-between } .linha .boneco { width: 52px; flex: none } .linha > span:not(.passo) { flex: 1 }
+.linha small, .opcao small { display: block; font-size: 14.500px; line-height: 1.35; color: var(--fraco) }
+.passo { display: flex; align-items: center; gap: 4px; flex: none } .passo b { font-size: 22px; width: 1.4em; text-align: center }
+.passo button { width: 44px; height: 44px; border-radius: 14px; border: 0; background: rgba(255,255,255,.14); font-size: 22px; font-weight: 700; line-height: 1 } .passo button:disabled { opacity: .35 }
+.pilha { display: grid; gap: 14px }
+.opcao { display: flex; gap: 12px; align-items: center; padding: 9px 0; cursor: pointer; font-weight: 650 } .opcao .boneco { width: 58px; flex: none } .opcao span { flex: 1 } .opcao small { font-weight: 450 }
+.opcao input { appearance: none; width: 52px; height: 31px; border-radius: 31px; background: rgba(255,255,255,.22); position: relative; flex: none; margin: 0; cursor: pointer; transition: background .15s }
+.opcao input::after { content: ""; position: absolute; inset: 3px auto 3px 3px; width: 25px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,.3); transition: transform .15s } .opcao input:checked { background: var(--ouro) } .opcao input:checked::after { transform: translateX(21px) } .opcao.nao { opacity: .5; cursor: default }
+.fichas { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 6px }
+.ficha { min-height: 44px; border-radius: 14px; border: 0; box-shadow: inset 0 0 0 1px var(--fio); background: rgba(0,0,0,.2); padding: 6px 13px; font-weight: 550; font-size: 15.500px } .ficha small { opacity: .75; font-size: 13px; margin-left: 3px } .ficha[aria-pressed=true] { background: var(--ouro); color: var(--tinta); box-shadow: none }
+details > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 10px; list-style: none } details > summary::-webkit-details-marker { display: none }
+details > summary::after { content: ""; width: 10px; height: 10px; margin: 0 6px 5px 0; border: solid var(--ouro); border-width: 0 2.500px 2.500px 0; transform: rotate(45deg); transition: transform .15s; flex: none } details[open] > summary::after { transform: translateY(5px) rotate(225deg) }
+.campo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 8px } .campo input { min-height: 50px; border: 1px solid var(--fio); border-radius: 14px; background: rgba(0,0,0,.25); padding: 0 12px; width: 100%; font-size: 17px } .campo .botao { grid-column: 1/-1; min-height: 50px; font-size: 17px }
+
+/* de quem é a vez */
+.vez { display: flex; align-items: center; justify-content: center; gap: 14px } .vez .avatar { width: 80px; height: 80px } .vez p { font-weight: 500; line-height: 1.2; color: rgba(255,255,255,.85) } .vez h1 { overflow-wrap: break-word; margin-top: 2px }
+
+/* cartas viradas na mesa */
+.cartas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: calc(var(--col) * 118px); width: 100%; margin: auto }
+.carta { width: calc((100% - (var(--col) - 1) * 12px) / var(--col)); aspect-ratio: 5/6.600; border: 4px solid var(--marfim); border-radius: 15px; padding: 0; position: relative; overflow: hidden; background: #0b6b43; display: grid; place-items: center; box-shadow: 0 14px 22px -8px rgba(0,0,0,.55); transition: transform .14s }
+.verso { position: absolute; inset: 0; width: 100%; height: 100% }
+.carta span { position: relative; width: 42%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #3f74e0, #173b94); color: #fff; display: grid; place-items: center; font: 800 24px/1 Sansita, serif }
+button.carta:nth-child(3n+1) { rotate: -1.500deg } button.carta:nth-child(3n) { rotate: 1.500deg } button.carta:active { transform: translateY(-6px) scale(1.03) }
+.carta.saiu { background: rgba(0,0,0,.16); border: 1.500px dashed rgba(255,255,255,.35); box-shadow: none; align-content: center; gap: 5px; padding: 4px }
+.carta.saiu .avatar { width: min(46px, 70%); height: auto; aspect-ratio: 1; opacity: .8 } .carta.saiu small { font-size: 13px; line-height: 1.1; max-width: 100%; text-align: center; overflow-wrap: anywhere }
+
+/* a capa que esconde a palavra */
+.prato { position: relative; height: 420px; border-radius: 26px; background: linear-gradient(170deg, #fffdf8, #f3e7cd); color: var(--tinta); border: 6px solid var(--marfim); overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; box-shadow: 0 28px 50px -18px rgba(0,0,0,.65); animation: vira .35s cubic-bezier(.2,1,.3,1) }
+@keyframes vira { from { transform: scale(.6) rotate(-6deg) } }
+.prato .segredo { position: absolute; inset: 0 0 54px; display: flex; flex-direction: column; justify-content: safe center; align-items: center; gap: 8px; padding: 8px 10px; text-align: center; visibility: hidden; overflow-y: auto }
+.prato .palavra { font: 900 42px/1.02 Sansita, serif; color: var(--vermelho); overflow-wrap: break-word; max-width: 100% }
+.palavra .quem { display: block; font: 600 17px/1.25 Asap, sans-serif; color: var(--tinta); margin-top: 6px } .duas .quem { display: block; font: 500 14px/1.2 Asap, sans-serif; color: var(--fraco); margin-top: 3px }
+.prato .palavra.longa { font-size: 30px }
+.prato .segredo > .boneco { width: 120px } .prato .extra { display: flex; align-items: center; gap: 10px; text-align: left; font-size: 14.500px; line-height: 1.3 } .prato .extra .boneco { width: 46px; flex: none }
+.capinha { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: #0b6b43; touch-action: none; display: grid; place-items: center; transition: transform .26s cubic-bezier(.3,.9,.4,1) }
+.capinha span { position: relative; width: 158px; height: 158px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 28%, #3f74e0, #173b94); color: #fff; padding: 22px; font-size: 20px; font-weight: 700; line-height: 1.2; pointer-events: none; box-shadow: 0 10px 22px rgba(0,0,0,.35) }
+.prato.aberto .capinha { transform: translateY(calc(100% - 54px)) } .prato.aberto .capinha span { visibility: hidden } .prato.aberto .segredo { visibility: visible }
+
+/* rodada */
+.aviso { display: flex; align-items: center; gap: 12px; line-height: 1.4 } .aviso .boneco { width: 62px; flex: none }
+.avisos { display: grid; gap: 8px; padding: 10px 14px } .avisos div { display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 1.3 } .avisos .boneco { width: 44px; flex: none }
+.gente { container-type: inline-size; --c: 3; --v: 10px; --f: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px var(--v) } .gente.muita { --c: 4; --v: 8px; --f: 14.500px } .gente.cheia { --c: 5; --v: 7px; --f: 13px; row-gap: 10px }
+.gente button, .gente .um { position: relative; width: calc((100% - (var(--c) - 1) * var(--v)) / var(--c)); border: 0; border-radius: 18px; background: rgba(255,255,255,.13); box-shadow: inset 0 0 0 1px var(--fio); color: #fff; padding: 9px 4px 8px; display: grid; justify-items: center; align-content: start; gap: 4px; text-align: center; transition: transform .12s, background .12s } .gente button:active { transform: scale(.95) }
+.gente .avatar { width: min(66px, 86%); height: auto; aspect-ratio: 1 } .gente.cheia .avatar { width: 38px } .gente b { font-size: clamp(9.500px, calc((100cqi / var(--c) - 14px) / var(--l) / .6), var(--f)); font-weight: 650; line-height: 1.12; max-width: 100%; overflow-wrap: anywhere } .gente.cheia button, .gente.cheia .um { padding: 6px 2px 5px; border-radius: 13px }
+.gente button:disabled { cursor: default } .gente button:disabled > :not(small, .ord) { opacity: .5 }
+.gente small { font-size: 13px; line-height: 1.1; font-weight: 650; background: var(--ouro); color: var(--tinta); border-radius: 7px; padding: 2px 6px } .gente.cheia small { font-size: 11.500px; padding: 1px 3px }
+.gente .ord { position: absolute; top: -7px; left: -4px; min-width: 27px; height: 27px; border-radius: 14px; background: var(--marfim); color: var(--tinta); font: 750 15px/27px Asap, sans-serif; text-align: center; box-shadow: 0 3px 8px rgba(0,0,0,.35) } .gente.cheia .ord { min-width: 23px; height: 23px; line-height: 23px; font-size: 13px }
+.gente button[aria-pressed=true] { background: linear-gradient(#ffe08a, var(--ouro)); color: var(--tinta); box-shadow: 0 12px 24px -8px rgba(0,0,0,.6) }
+.gente button[aria-pressed=true]::after { content: "✓"; position: absolute; top: -7px; right: -4px; width: 27px; height: 27px; border-radius: 50%; background: var(--tinta); color: var(--ouro); font: 800 15px/27px Asap, sans-serif }
+
+/* revelações */
+.revela { position: relative; text-align: center; display: grid; justify-items: center; gap: 12px; margin: auto 0 } .revela > .boneco, .dupla > .boneco { width: 180px; animation: chega .45s cubic-bezier(.3,1.4,.5,1); filter: drop-shadow(0 16px 20px rgba(0,0,0,.35)) } .revela p { max-width: 27em }
+.revela::before { content: ""; position: absolute; z-index: -1; top: -50px; width: 320px; max-width: 100%; height: 300px; background: radial-gradient(closest-side, rgba(255,255,255,.2), transparent) }
+.dupla { position: relative } .dupla > .avatar { position: absolute; right: -34px; bottom: 0; width: 74px; height: 74px }
+.dupla.mini { width: 50px } .dupla.mini > .avatar { position: static; width: 46px; height: 46px } .dupla.mini > .boneco { position: absolute; right: -10px; bottom: -5px; width: 28px; animation: none; filter: none; background: var(--marfim); border-radius: 50%; padding: 2px }
+@keyframes chega { from { transform: scale(.5); opacity: 0 } }
+.revela input { width: 100%; min-height: 58px; border: 0; border-radius: 18px; background: var(--marfim); color: var(--tinta); text-align: center; font-size: 20px; font-weight: 650 } .revela input::placeholder { color: #6d6878 } .revela form { width: 100%; display: grid; gap: 12px }
+
+/* suspense: a luz cai, o rosto pulsa junto com o surdo e para na paradinha */
+.pontos { display: flex; gap: 5px; height: 22px; align-items: center } .pontos i { width: 11px; height: 11px; border-radius: 50%; background: var(--ouro) } .origens button[aria-pressed=false] .pontos i { background: rgba(255,255,255,.4) }
+.provar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px }
+.link:disabled { opacity: .45; cursor: default }
+body[data-tela=suspense] { --luz: #2b2b33; --meio: #101014; --base: #000 }
+.palco { flex: 1; border: 0; background: none; display: grid; justify-items: center; align-content: center; gap: 18px; position: relative }
+.alvo { position: relative; border-radius: 50%; animation: pulsa 3.5s linear both } .alvo .avatar { width: min(44vw, 190px); height: auto; aspect-ratio: 1 }
+.alvo::before { content: ""; position: absolute; inset: -34%; border-radius: 50%; background: radial-gradient(closest-side, rgba(246,201,69,.55), transparent); z-index: -1; animation: brilha 3.5s linear both }
+@keyframes pulsa { 0%, 26.300%, 46.300%, 61.100%, 72.600%, 81.700% { transform: scale(1.12) } 9%, 24%, 35%, 45%, 54%, 60%, 67%, 71.500%, 77%, 81% { transform: scale(1) } 88.600% { transform: scale(1.22) } 91%, 100% { transform: scale(.94) } }
+@keyframes brilha { 0% { opacity: .2 } 88% { opacity: 1 } 91%, 100% { opacity: 0 } }
+.nomao { font: 800 40px/1.05 Sansita, serif; overflow-wrap: anywhere } .tres { display: flex; gap: 12px } .tres i { width: 13px; height: 13px; border-radius: 50%; background: var(--ouro); } .tres i:nth-child(1) { animation: surge .2s .92s both } .tres i:nth-child(2) { animation: surge .2s 1.62s both } .tres i:nth-child(3) { animation: surge .2s 2.54s both } @keyframes surge { from { opacity: 0; transform: scale(2.4) } }
+.palco small { position: absolute; bottom: 6px; color: rgba(255,255,255,.6) }
+/* flagrante do bicão: clarão, zoom e tremida */
+[data-cena=bicao] #app::before { content: ""; position: fixed; inset: 0; background: #fff3c4; z-index: 5; pointer-events: none; animation: clarao .55s ease-out both } @keyframes clarao { to { opacity: 0 } }
+[data-cena=bicao] .revela { animation: treme .5s linear } @keyframes treme { 0%, 100% { transform: none } 15% { transform: translate(-12px, 5px) rotate(-1.500deg) } 32% { transform: translate(11px, -5px) rotate(1.500deg) } 50% { transform: translate(-8px, 3px) } 68% { transform: translate(6px, -2px) } 85% { transform: translate(-3px) } }
+[data-cena=bicao] .dupla > .boneco { animation: flagra .5s cubic-bezier(.2,1.5,.4,1) both, samba .435s .98s ease-in-out 6 alternate } @keyframes flagra { from { transform: scale(3.2); opacity: 0 } } @keyframes samba { from { transform: rotate(-6deg) translateX(-5px) } to { transform: rotate(6deg) translateX(5px) } }
+/* o paraquedista cai do céu durante o assobio e fica balançando no berimbau */
+[data-cena=para] .dupla > .boneco { transform-origin: 50% 0; animation: despenca 1.52s cubic-bezier(.45,0,.85,.6) both, balanca 1.32s 1.52s ease-in-out 4 alternate } @keyframes despenca { from { transform: translateY(-48vh) rotate(-25deg) } 35% { transform: translateY(-27vh) rotate(18deg) } 72% { transform: translateY(-11vh) rotate(-14deg) } } @keyframes balanca { from { transform: rotate(9deg) } to { transform: rotate(-9deg) } }
+[data-cena=para] .revela > :not(.dupla), [data-cena=para] .dupla > .avatar { animation: aparece .3s 1.55s both } @keyframes aparece { from { opacity: 0; transform: translateY(14px) } }
+/* da casa: chega murcho */
+[data-cena=casa] .dupla > .boneco { animation: murcha 1.6s ease-out both } @keyframes murcha { 0% { transform: translateY(-26px); opacity: 0 } 18% { transform: none; opacity: 1 } 45% { transform: rotate(-5deg) } 72% { transform: rotate(4deg) translateY(5px) } }
+
+/* fim */
+.confete { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 3 } .confete i { position: absolute; top: -20px; width: 8px; height: 14px; border-radius: 2px; animation: cai 3s linear both } @keyframes cai { to { transform: translateY(110vh) rotate(680deg) } }
+body[data-tela=fim] .pe { position: static }
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px } .duas .papel { text-align: center; padding: 14px 8px; font-size: 15px } .duas b { display: block; font: 800 24px/1.1 Sansita, serif; color: var(--ouro); overflow-wrap: break-word; margin-top: 3px }
+.placar { width: 100%; border-collapse: collapse } .placar td { padding: 10px 0; border-bottom: 1px solid var(--fio); vertical-align: middle } .placar tr:last-child td { border: 0 } .placar td:first-child { width: 68px } .placar small { display: block; font-size: 14px; line-height: 1.3; color: var(--fraco) } .placar b { overflow-wrap: anywhere }
+.placar .n { text-align: right; font-size: 23px; font-weight: 750; line-height: 1; white-space: nowrap; width: 62px } .placar .n small { font-weight: 600; margin-top: 4px }
+
+dialog { border: 0; border-radius: 26px; padding: 22px; width: min(92vw, 420px); color: #fff; background: #17352b; box-shadow: 0 30px 70px rgba(0,0,0,.6), inset 0 0 0 1px var(--fio) } dialog::backdrop { background: rgba(2,10,8,.72); backdrop-filter: blur(6px) }
+ol.passos { margin: 0; padding-left: 1.3em; display: grid; gap: 6px } ol.passos ::marker { font-weight: 750; color: var(--ouro) }
+@media (max-width: 379px) { .linha:has(.passo) .boneco { display: none } .origens small { font-size: 12.500px } }
+/* celulares baixos: tudo mais compacto para a roda inteira caber */
+@media (max-height: 700px) {
+  .abertura { gap: 8px } .leque { min-height: 170px; --w: min(30vw, 19dvh, 130px) } .entrada { padding-top: 4px; gap: 9px } .abertura .botao { min-height: 52px } .marca { font-size: clamp(46px, 15vw, 62px) } .abertura > p { font-size: 17px }
+  .vez .avatar { width: 62px; height: 62px } h1 { font-size: 31px } #app { gap: 11px; padding-top: max(6px, env(safe-area-inset-top)) }
+  body:is([data-tela=votar], [data-tela=falar]) .centro p { font-size: 15.500px; line-height: 1.3; margin-top: 4px } body:is([data-tela=votar], [data-tela=falar]) .botao { min-height: 50px } body[data-tela=votar] .pe { gap: 6px; padding-bottom: 0 } body:is([data-tela=votar], [data-tela=falar]) .pe { padding-top: 12px } body:is([data-tela=votar], [data-tela=falar], [data-tela=inicio]) #app { padding-bottom: calc(6px + env(safe-area-inset-bottom)) }
+}
+@media (max-height: 640px) { .gente.cheia .avatar { width: 32px } .gente.cheia { row-gap: 9px } .gente.muita .avatar { width: 48px } }
+@media (max-height: 600px) { .leque { flex-basis: 126px; min-height: 126px; --w: min(28vw, 17dvh) } .abertura { gap: 4px } .abertura > p { font-size: 15.500px; line-height: 1.3 } .marca { font-size: 46px } .abertura .botao { min-height: 48px } body:is([data-tela=votar], [data-tela=falar]) .centro p { display: none } .gente.cheia .avatar { width: 27px; height: 27px } .gente.cheia button, .gente.cheia .um { padding: 4px 2px } h1 { font-size: 28px } .prato { height: 396px } .prato .palavra.longa { font-size: 25px } .prato .extra { font-size: 13px; line-height: 1.25 } .prato .segredo { gap: 5px } .palavra .quem { font-size: 15px; margin-top: 3px } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } .confete { display: none } }
