@@ -111,7 +111,7 @@ const TELAS = {
       ${S.mem.banidas.length ? `<details class="papel" data-d="ban" ${abertos.ban ? "open" : ""}><summary><h2>Palavras que ninguém conhece (${S.mem.banidas.length})</h2></summary>
         <div class="pilha"><p>Não saem mais no sorteio. Toque no X para trazer de volta.</p><ul class="lista">${S.mem.banidas.map((p, i) => `<li><span style="flex:1">${esc(p)}</span><button class="icone" data-a="perdoar" data-i="${i}" aria-label="Trazer de volta ${esc(p)}">${ICONES.x}</button></li>`).join("")}</ul></div></details>` : ""}
       <section class="papel"><label class="opcao" style="padding:0"><span>Som e suspense<small>Bateria antes de revelar quem saiu. Aumente o volume!</small></span><input type="checkbox" data-m="som" ${S.som ? "checked" : ""}></label>
-        <div class="provar">${[["bicao", "Bicão"], ["para", "Paraquedista"], ["casa", "Da Casa"]].map(([k, t]) => `<button class="ficha" data-a="ouvir" data-k="${k}">▶\uFE0E ${t}</button>`).join("")}</div></section>
+        <div class="provar">${[["suspense", "Suspense"], ["bicao", "Bicão"], ["para", "Paraquedista"], ["acertou", "Acertou"], ["errou", "Errou"], ["casa", "Da Casa"], ["tetra", "Casa venceu"], ["vilao", "Penetras venceram"], ["vixe", "Empate"], ["barraco", "Barraqueiro"], ["pave", "Tio do Pavê"]].map(([k, t]) => `<button class="ficha" data-a="ouvir" data-k="${k}">▶\uFE0E ${t}</button>`).join("")}</div></section>
       <div class="pe">${podeSortear() ? "" : `<p class="centro">Marque pelo menos uma origem, um nível e uma categoria.</p>`}${botao("comecar", "Sortear palavras", "", podeSortear() ? "" : "disabled")}</div>`;
   },
 
@@ -218,7 +218,7 @@ function tema() {
 }
 const abertos = {};
 let antesDasRegras = "inicio";
-function ir(tela, rolar = true) { if (tela !== S.tela) { S.alvo = null; if (tela !== "saida") { delete document.body.dataset.cena; if (!["suspense", "fim"].includes(tela)) Som.parar(); } } S.tela = tela; salvar(); desenhar(rolar); }
+function ir(tela, rolar = true) { if (tela !== S.tela) { S.alvo = null; if (tela !== "saida") { delete document.body.dataset.cena; if (!["suspense", "fim", "barraco"].includes(tela)) Som.parar(); } } S.tela = tela; salvar(); desenhar(rolar); }
 function desenhar(rolar = true) {
   if (!TELAS[S.tela] || (!S.P && !["inicio", "jogadores", "montar", "regras"].includes(S.tela))) S.tela = "inicio";
   app.innerHTML = TELAS[S.tela]();
@@ -243,22 +243,22 @@ function suspender() {
 }
 function revelar() {
   clearTimeout(relogio); if (S.tela !== "suspense") return;
-  const papel = S.P.js[S.saindo].papel;
-  Som.tocar(papel); vibrar({ bicao: [250, 60, 90, 60, 90, 60, 90], para: [0, 1500, 220], casa: [120] }[papel]);
+  const P = S.P, papel = P.js[S.saindo].papel, pave = S.saindo === P.pave && P.saidas[0].i === S.saindo && P.saidas[0].motivo === "voto";
+  Som.tocar(pave ? [papel, "pave"] : papel); vibrar({ bicao: [250, 60, 90, 60, 90, 60, 90], para: [0, 1500, 220], casa: [120] }[papel]);
   document.body.dataset.cena = papel; ir("saida");
 }
 // mostra um eliminado por vez; depois resolve o barraco, a vitória ou a nova rodada
 function seguirSaidas() {
   const P = S.P;
   if (P.fila.length) { S.saindo = P.fila.shift(); S.chutou = false; return S.som ? suspender() : ir("saida"); }
-  if (P.barraco !== undefined && !P.js[P.barraco].vivo && !P.barracoFeito && vivos(P).length) { P.barracoFeito = true; return ir("barraco"); }
+  if (P.barraco !== undefined && !P.js[P.barraco].vivo && !P.barracoFeito && vivos(P).length) { P.barracoFeito = true; if (S.som) Som.tocar("barraco"); return ir("barraco"); }
   const v = vencedor(P);
   v ? terminar(v) : (novaRodada(P), comecarRodada());
 }
 function terminar(quem, chutador) {
   encerrar(S.P, quem, chutador);
   S.P.js.forEach((j, i) => S.pontos[j.nome] = (S.pontos[j.nome] || 0) + S.P.ganhos[i]);
-  if (S.som) Som.tocar(quem === "infiltrados" ? "bicao" : "vitoria");
+  if (S.som) Som.tocar({ casa: "tetra", infiltrados: "vilao", chute: "acertou" }[quem]);
   ir("fim");
 }
 
@@ -311,10 +311,10 @@ const ACOES = {
     S.voltou = false; sair(i, "voto");
   },
   recontar() { S.voltou = true; ir("votar"); },
-  empate() { ir("empate"); },
+  empate() { ir("empate"); if (S.som) Som.tocar("vixe"); },
   voDecide() { S.voltou = false; sair(S.alvo, "voto"); },
   ninguemSai() { S.voltou = false; novaRodada(S.P); comecarRodada(); },
-  semChute() { delete document.body.dataset.cena; S.chutou = true; ir("saida"); },
+  semChute() { if (S.som) Som.tocar("errou"); delete document.body.dataset.cena; S.chutou = true; ir("saida"); },
   depois() { seguirSaidas(); },
   levar() { sair(S.alvo, "barraco"); },
   regras() { antesDasRegras = S.tela; ir("regras"); },
@@ -372,7 +372,7 @@ app.addEventListener("submit", e => {
   } else {
     const c = document.getElementById("chute").value; if (!c.trim()) return;
     if (acertou(c, S.P.palavras.casa, S.P.palavras.bicao, S.P.palavras.cat)) return terminar("chute", S.saindo);
-    delete document.body.dataset.cena; S.chutou = true; ir("saida");
+    if (S.som) Som.tocar("errou"); delete document.body.dataset.cena; S.chutou = true; ir("saida");
   }
 });
 // levantar a capa da carta: só enquanto o dedo (ou a tecla) estiver pressionado
@@ -384,6 +384,8 @@ document.addEventListener("visibilitychange", baixar);
 addEventListener("keydown", e => { const t = e.target.closest?.("[data-capa]"); if (t && (e.key === " " || e.key === "Enter")) { e.preventDefault(); abrir(t, true); } });
 addEventListener("keyup", baixar);
 addEventListener("contextmenu", e => { if (e.target.closest?.(".prato")) e.preventDefault(); });
+
+Som.carregar();
 
 /* ---------- aplicativo ---------- */
 let convite = null;

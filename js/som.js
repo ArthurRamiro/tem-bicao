@@ -1,8 +1,13 @@
 /*
-  SOM DO JOGO: tudo é criado na hora pelo navegador (Web Audio), sem arquivos de áudio.
+  SOM DO JOGO: os instrumentos são criados na hora pelo navegador (Web Audio) e as vozes
+  são arquivos curtos da pasta sons/ (vozes sintéticas, feitas para o jogo).
+  Para trocar uma voz, substitua o .mp3 pelo seu, com o mesmo nome.
   Primeiro os instrumentos, depois os arranjos. Cada arranjo devolve sua duração em segundos.
 */
-function instrumentos(c, saida) {
+const VOZES = {}, FALAS = ["suspense", "bicao", "para", "acertou", "errou", "casa", "tetra", "vilao", "vixe", "barraco", "pave"];
+
+function instrumentos(c, final) {
+  const saida = c.createGain(); saida.connect(final); // a música passa por aqui e abaixa quando alguém fala
   // um segundo de chiado, matéria-prima de caixa, ganzá, vento...
   const ruido = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = ruido.getChannelData(0);
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -22,6 +27,21 @@ function instrumentos(c, saida) {
   const chiado = (t, dur, destino) => { const s = c.createBufferSource(); s.buffer = ruido; s.loop = true; s.connect(destino); s.start(t, Math.random()); s.stop(t + dur + .02); return s; };
 
   return {
+    // toca uma voz e abaixa a música em volta. Devolve a duração (sem o arquivo, segue só a música)
+    voz(nome, t, v = 1, reserva = 0, fundo = .42) {
+      const b = VOZES[nome]; if (!b) return reserva;
+      const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; g.gain.value = v; s.connect(g); g.connect(final); s.start(t);
+      saida.gain.setValueAtTime(1, Math.max(0, t - .05)); saida.gain.linearRampToValueAtTime(fundo, t + .04);
+      saida.gain.setValueAtTime(fundo, t + b.duration - .08); saida.gain.linearRampToValueAtTime(1, t + b.duration + .1);
+      return b.duration;
+    },
+    // campainha de programa de auditório
+    buzina(t, dur = .55, v = 1) { const g = vol(t, .3 * v, dur, .01); g.gain.setValueAtTime(.3 * v, t + dur * .85); const f = filtro("lowpass", 2200, .8, g); [147, 155.6, 220].forEach(h => osc("sawtooth", h, t, dur, f)); },
+    // multidão comemorando
+    torcida(t, dur, v = 1) { for (const [f, q, a] of [[700, .8, .34], [1500, 1, .22], [2800, 1.2, .08]]) { const g = vol(t, a * v, dur, dur * .22); g.gain.setValueAtTime(a * v, t + dur * .6); chiado(t, dur, filtro("bandpass", f, q, g)); } },
+    // louça caindo no chão
+    quebra(t, v = 1) { chiado(t, .22, filtro("highpass", 2600, .6, vol(t, .7 * v, .22, .001))); for (let i = 0; i < 11; i++) { const q = t + .015 + i * i * .0065 + i * .012, f = [2093, 3136, 2637, 4186, 3520, 2349, 4699, 3951, 2793, 5274, 3322][i]; osc("sine", f, q, .16, vol(q, .2 * v * (1 - i * .06), .16, .001, i % 2 ? .4 : -.4)); osc("sine", f * 2.76, q, .07, vol(q, .09 * v, .07, .001)); } },
+    triangulo(t, v = 1) { [[1, .2], [2.76, .12], [5.4, .06]].forEach(([m, a]) => osc("sine", 1568 * m, t, 1.1, vol(t, a * v, 1.1 / Math.sqrt(m), .001, .2))); },
     // o grave vem com harmônicos, para bater forte também no alto-falante pequeno do celular
     surdo(t, v = 1, f = 78, dur = .55) {
       const g = vol(t, .95 * v, dur), o = osc("sine", f * 2.4, t, dur, g); o.frequency.exponentialRampToValueAtTime(f, t + .07);
@@ -95,46 +115,77 @@ function batucada(I, t, compassos, v = 1, bpm = 138) {
 const BATIDAS = [0, .92, 1.62, 2.14, 2.54, 2.86]; // coração do suspense: cada vez mais rápido
 const SUSPENSE = 3.5;
 const ARRANJOS = {
-  // a bateria esquenta, a cuíca pergunta e... paradinha! (o silêncio antes de revelar)
+  // rufar crescendo, todo mundo "ééééé..." e a paradinha (o silêncio antes de revelar)
   suspense(I, t) {
     BATIDAS.forEach((b, i) => { I.surdo(t + b, .6 + i * .08, 74); I.surdo(t + b + .17, .3 + i * .05, 92, .25); });
-    for (let x = .5; x < 3.1; x += .058) I.caixa(t + x, .05 + Math.pow((x - .5) / 2.6, 2) * .75);
-    I.cuica(t + 1.02, .5, [[0, 330], [.35, 420], [1, 640]], .5, -.2);
-    I.cuica(t + 2.2, .62, [[0, 380], [.3, 480], [1, 880]], .75, .2);
-    I.surdo(t + 3.1, 1, 70, .3); I.caixa(t + 3.1, 1);
+    for (let x = .1; x < 3.1; x += .055) I.caixa(t + x, .12 + Math.pow(x / 3.1, 2) * .85);
+    I.voz("suspense", t + .1, .8, 0, .8);
+    I.surdo(t + 3.13, 1, 70, .3); I.caixa(t + 3.13, 1);
     return SUSPENSE;
   },
-  // flagrante: apito do mestre, a cuíca dá risada e a bateria entra com tudo
+  // flagrante: apito, "Ih, rapaz... é o bicão!", a cuíca ri e a bateria entra
   bicao(I, t) {
-    I.surdo(t, 1.1, 66, .8); I.prato(t, 1.1); I.apito(t + .02, .13); I.apito(t + .2, .13); I.apito(t + .38, .5);
-    let q = t + .98;
-    [880, 820, 760, 700, 620].forEach((f, i) => I.cuica(q + i * .17, .155, [[0, f * .62], [.35, f], [1, f * .55]], 1, i % 2 ? .25 : -.25));
-    q = batucada(I, t + 1.0, 3, .8);
-    I.cuica(q - 1.0, .85, [[0, 360], [.25, 900], [.5, 620], [.75, 980], [1, 420]], .9);
-    I.surdo(q, 1.1, 66, .7); I.prato(q, .8); I.agogo(q, true, 1); I.apito(q, .1);
-    return q - t + .9;
+    I.surdo(t, 1.1, 66, .8); I.prato(t, 1); I.apito(t + .02, .12); I.apito(t + .18, .26);
+    const f = t + .55, q = f + I.voz("bicao", f, 1.05, .5) + .04;
+    [880, 820, 760, 700, 620].forEach((n, i) => I.cuica(q + i * .17, .155, [[0, n * .62], [.35, n], [1, n * .55]], 1, i % 2 ? .25 : -.25));
+    const x = batucada(I, q, 3, .8);
+    I.cuica(x - 1.0, .85, [[0, 360], [.25, 900], [.5, 620], [.75, 980], [1, 420]], .9);
+    I.surdo(x, 1.1, 66, .7); I.prato(x, .8); I.agogo(x, true, 1); I.apito(x, .1);
+    return x - t + .9;
   },
-  // despenca assobiando, FUAP!, abre o paraquedas e pousa balançando no berimbau
+  // despenca assobiando, FUAP!, a vó comenta e o berimbau fica por baixo
   para(I, t) {
     I.queda(t, 1.5); I.vento(t, 1.5);
     const a = t + 1.52; I.fuap(a); I.surdo(a, .9, 70, .5);
-    const p = .165, r = "cc.B.b.Bcc.b.B..", b = a + .5; // toque de Angola: tch tch dom dim dom
-    [...r].forEach((x, i) => { const q = b + i * p; if (x === "c") I.chique(q, .9); if (x === "B") I.berimbau(q, true, 1); if (x === "b") I.berimbau(q, false, .95); if (x !== "." || i % 4 === 2) I.caxixi(q, x === "c" ? .6 : 1); });
-    I.berimbau(b + 16 * p, true, 1.1, 1.5); I.caxixi(b + 16 * p, 1.1);
-    return 1.52 + .5 + 16 * p + 1.4;
+    const v = a + .4, d = I.voz("para", v, 1.15, 0, .3), p = .165, r = "cc.B.b.Bcc.b.B..", b = a + .5;
+    const voltas = d ? 2 : 1;
+    for (let k = 0; k < voltas; k++) [...r].forEach((x, i) => { const q = b + (i + k * 16) * p; if (x === "c") I.chique(q, .9); if (x === "B") I.berimbau(q, true, 1); if (x === "b") I.berimbau(q, false, .95); if (x !== "." || i % 4 === 2) I.caxixi(q, x === "c" ? .6 : 1); });
+    const z = b + voltas * 16 * p; I.berimbau(z, true, 1.1, 1.5); I.caxixi(z, 1.1);
+    return z - t + 1.4;
   },
-  // injustiça: a cuíca chora e o surdo cai
+  // o Paraquedista acertou a palavra: o menino grita e a bateria explode
+  acertou(I, t) {
+    I.prato(t, 1); I.surdo(t, 1.1, 70, .5); I.agogo(t, true, 1); I.agogo(t + .11, true, .8);
+    const q = t + .22 + I.voz("acertou", t + .22, 1.15, .3); I.torcida(q - .3, 3.4, .55);
+    const x = batucada(I, q, 4, .95); I.surdo(x, 1.1, 66, .8); I.prato(x, 1); I.agogo(x, true, 1); return x - t + 1;
+  },
+  errou(I, t) { I.buzina(t, .32, .8); const d = I.voz("errou", t + .34, 1.1, .1, .5); I.surdo(t + .34 + d, .9, 66, .5); I.cuica(t + .42 + d, .6, [[0, 520], [.3, 560], [1, 260]], .7); return 1.2 + d; },
+  // injustiça: "Que deselegante!", a cuíca chora e o surdo cai
   casa(I, t) {
     I.surdo(t, .9, 70, .6);
-    I.cuica(t + .12, .5, [[0, 700], [.3, 760], [1, 470]], .9); I.cuica(t + .68, 1.0, [[0, 600], [.2, 640], [.6, 400], [1, 250]], .95);
-    [0, .1, .17, .22].forEach((x, i) => I.caixa(t + 1.72 + x, .4 - i * .07)); I.surdo(t + 1.98, .8, 62, .6);
-    return 2.6;
+    const q = t + .3 + I.voz("casa", t + .3, 1.1, -.18);
+    I.cuica(q, .5, [[0, 700], [.3, 760], [1, 470]], .9); I.cuica(q + .56, 1.0, [[0, 600], [.2, 640], [.6, 400], [1, 250]], .95);
+    [0, .1, .17, .22].forEach((x, i) => I.caixa(q + 1.6 + x, .4 - i * .07)); I.surdo(q + 1.86, .8, 62, .6);
+    return q - t + 2.5;
   },
-  vitoria(I, t) { I.apito(t, .12); I.apito(t + .17, .12); I.apito(t + .34, .28); const q = batucada(I, t + .7, 4, .9); I.surdo(q, 1.1, 66, .8); I.prato(q, 1); I.agogo(q, true, 1); return q - t + 1; },
+  // a casa venceu: "É TETRA!" com torcida e bateria
+  tetra(I, t) {
+    I.apito(t, .12); I.apito(t + .17, .2); I.torcida(t + .2, 6.4, .6); const f = t + .45;
+    I.surdo(f, 1.1, 70, .5); const x = batucada(I, f, 6, .85); I.voz("tetra", f, 1.35, 0, .28);
+    I.surdo(x, 1.1, 66, .8); I.prato(x, 1); I.agogo(x, true, 1); return x - t + 1.2;
+  },
+  // os penetras venceram: risada de vilão caindo no samba
+  vilao(I, t) {
+    I.surdo(t, 1.1, 58, 1); I.prato(t, .7); const d = I.voz("vilao", t + .2, 1.1, .3, .5);
+    [.9, 1.8, 2.7].forEach(b => d > 1 && I.surdo(t + b, .8, 60, .6)); const q = t + Math.max(.5, d - .75);
+    I.cuica(q, .5, [[0, 380], [.5, 900], [1, 520]], .8); const x = batucada(I, q, 3, .9); I.surdo(x, 1.1, 62, .8); I.prato(x, 1); return x - t + 1;
+  },
+  vixe(I, t) { I.triangulo(t, .9); I.triangulo(t + .16, .7); const d = I.voz("vixe", t + .3, 1.1); I.tamborim(t + .4 + d); I.tamborim(t + .52 + d); I.surdo(t + .7 + d, .7, 78, .4); return 1.3 + d; },
+  barraco(I, t) { const d = I.voz("barraco", t + .05, 1.15); I.quebra(t + .1 + d, 1); I.surdo(t + .1 + d, 1, 66, .6); I.quebra(t + .55 + d, .6); [0, .08, .16, .24, .32].forEach((x, i) => I.caixa(t + .75 + d + x, .5 + i * .1)); I.prato(t + 1.2 + d, .9); return 2.4 + d; },
+  // ba-dum-tss
+  pave(I, t) { const d = I.voz("pave", t, 1.1); I.caixa(t + d + .02, .9); I.surdo(t + d + .2, 1, 88, .3); I.prato(t + d + .42, 1.1); I.caixa(t + d + .42, .6); return d + 1.7; },
 };
 
 const Som = {
   ctx: null, bus: null,
+  // busca e prepara as vozes assim que o jogo abre (ficam guardadas para jogar sem internet)
+  async carregar() {
+    const C = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!C) return;
+    const c = new C(1, 1, 44100);
+    await Promise.all(FALAS.map(async n => {
+      try { const r = await fetch(`sons/${n}.mp3`); if (!r.ok) return; const d = await r.arrayBuffer(); VOZES[n] = await new Promise((ok, no) => { const p = c.decodeAudioData(d, ok, no); p?.catch?.(no); }); } catch {}
+    }));
+  },
   // o celular só libera áudio depois de um toque: chamar sempre a partir de um botão
   acordar() {
     try {
@@ -150,10 +201,12 @@ const Som = {
   },
   montar(c, nome, t) {
     const bus = c.createGain(), comp = c.createDynamicsCompressor(), fim = c.createGain();
-    comp.threshold.value = -14; comp.ratio.value = 5; comp.attack.value = .004; comp.release.value = .16; fim.gain.value = .73;
+    comp.threshold.value = -14; comp.ratio.value = 5; comp.attack.value = .004; comp.release.value = .16; fim.gain.value = .66;
     const limpa = c.createBiquadFilter(); limpa.type = "highpass"; limpa.frequency.value = 45;
     bus.connect(limpa); limpa.connect(comp); comp.connect(fim); fim.connect(c.destination);
-    return [bus, ARRANJOS[nome](instrumentos(c, bus), t)];
+    const I = instrumentos(c, bus); let q = t;
+    for (const n of [].concat(nome)) q += ARRANJOS[n](I, q); // lista = um depois do outro
+    return [bus, q - t];
   },
   tocar(nome) {
     this.parar(); this.acordar(); if (!this.ctx) return;

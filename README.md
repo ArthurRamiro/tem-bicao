@@ -11,7 +11,8 @@ As regras são inspiradas no jogo Undercover (Yanstar Studio). Nome, personagens
 | `js/palavras.js` | Banco de palavras, separado por assunto |
 | `js/regras.js` | Sorteio, cartas, vitória e pontos |
 | `js/personagens.js` | Desenhos em SVG e iniciais dos jogadores |
-| `js/som.js` | Sons criados na hora: surdo, cuíca, berimbau... |
+| `js/som.js` | Instrumentos criados na hora (surdo, cuíca, berimbau...) e o arranjo de cada momento |
+| `sons/` | Vozes sintéticas feitas para o jogo com o modelo aberto Kokoro (licença Apache 2.0) |
 | `js/app.js` | Telas e toques |
 | `css/estilo.css` | Visual |
 | `sw.js` | Faz o jogo funcionar sem internet |
