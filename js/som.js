@@ -39,8 +39,6 @@ function instrumentos(c, final) {
     buzina(t, dur = .55, v = 1) { const g = vol(t, .3 * v, dur, .01); g.gain.setValueAtTime(.3 * v, t + dur * .85); const f = filtro("lowpass", 2200, .8, g); [147, 155.6, 220].forEach(h => osc("sawtooth", h, t, dur, f)); },
     // multidão comemorando
     torcida(t, dur, v = 1) { for (const [f, q, a] of [[700, .8, .34], [1500, 1, .22], [2800, 1.2, .08]]) { const g = vol(t, a * v, dur, dur * .22); g.gain.setValueAtTime(a * v, t + dur * .6); chiado(t, dur, filtro("bandpass", f, q, g)); } },
-    // louça caindo no chão
-    quebra(t, v = 1) { chiado(t, .22, filtro("highpass", 2600, .6, vol(t, .7 * v, .22, .001))); for (let i = 0; i < 11; i++) { const q = t + .015 + i * i * .0065 + i * .012, f = [2093, 3136, 2637, 4186, 3520, 2349, 4699, 3951, 2793, 5274, 3322][i]; osc("sine", f, q, .16, vol(q, .2 * v * (1 - i * .06), .16, .001, i % 2 ? .4 : -.4)); osc("sine", f * 2.76, q, .07, vol(q, .09 * v, .07, .001)); } },
     triangulo(t, v = 1) { [[1, .2], [2.76, .12], [5.4, .06]].forEach(([m, a]) => osc("sine", 1568 * m, t, 1.1, vol(t, a * v, 1.1 / Math.sqrt(m), .001, .2))); },
     // o grave vem com harmônicos, para bater forte também no alto-falante pequeno do celular
     surdo(t, v = 1, f = 78, dur = .55) {
@@ -89,6 +87,8 @@ function instrumentos(c, final) {
       o.frequency.exponentialRampToValueAtTime(290, t + dur); o2.frequency.exponentialRampToValueAtTime(580, t + dur);
       const l = c.createOscillator(), lg = c.createGain(); l.frequency.value = 8.5; lg.gain.setValueAtTime(4, t); lg.gain.linearRampToValueAtTime(46, t + dur); l.connect(lg); lg.connect(o.frequency); l.start(t); l.stop(t + dur);
     },
+    // o pano do paraquedas batendo no vento
+    pano(t, v = 1) { chiado(t, .13, filtro("lowpass", 900, .9, vol(t, v, .13, .02))); },
     // o paraquedas abrindo: "FUAP!"
     fuap(t) {
       const f = filtro("lowpass", 3200, .8, vol(t, 1.1, .42, .004)); f.frequency.setValueAtTime(3600, t); f.frequency.exponentialRampToValueAtTime(240, t + .38); chiado(t, .42, f);
@@ -133,27 +133,22 @@ const ARRANJOS = {
     I.surdo(x, 1.1, 66, .7); I.prato(x, .8); I.agogo(x, true, 1); I.apito(x, .1);
     return x - t + .9;
   },
-  // despenca assobiando, FUAP!, a vó comenta e o berimbau fica por baixo
+  // despenca assobiando, FUAP!, o pano balança, a vó comenta e o berimbau fica baixinho
   para(I, t) {
-    I.queda(t, 1.5); I.vento(t, 1.5);
-    const a = t + 1.52; I.fuap(a); I.surdo(a, .9, 70, .5);
-    const v = a + .4, d = I.voz("para", v, 1.15, 0, .3), p = .165, r = "cc.B.b.Bcc.b.B..", b = a + .5;
-    const voltas = d ? 2 : 1;
-    for (let k = 0; k < voltas; k++) [...r].forEach((x, i) => { const q = b + (i + k * 16) * p; if (x === "c") I.chique(q, .9); if (x === "B") I.berimbau(q, true, 1); if (x === "b") I.berimbau(q, false, .95); if (x !== "." || i % 4 === 2) I.caxixi(q, x === "c" ? .6 : 1); });
-    const z = b + voltas * 16 * p; I.berimbau(z, true, 1.1, 1.5); I.caxixi(z, 1.1);
-    return z - t + 1.4;
+    I.queda(t, 1.5, .9); I.vento(t, 1.55, 1.25);
+    const a = t + 1.55; I.fuap(a); I.surdo(a, .9, 70, .5); [.3, .47, .66, .88].forEach((x, i) => I.pano(a + x, .5 - i * .1));
+    const v = a + .75, d = I.voz("para", v, 1.25, 0, .24), p = .2, r = "B.b.Bcc.b.B..cc.", b = a + 1.05;
+    for (let i = 0; i < 16; i++) { const x = r[i], q = b + i * p; if (x === "c") I.chique(q, .7); if (x === "B") I.berimbau(q, true, .85); if (x === "b") I.berimbau(q, false, .8); if (i % 4 === 2) I.caxixi(q, .6); }
+    const z = Math.max(b + 16 * p, v + d + .1); I.berimbau(z, true, 1.1, 1.6); I.caxixi(z, 1);
+    return z - t + 1.5;
   },
-  // o Paraquedista acertou a palavra: o menino grita e a bateria explode
-  acertou(I, t) {
-    I.prato(t, 1); I.surdo(t, 1.1, 70, .5); I.agogo(t, true, 1); I.agogo(t + .11, true, .8);
-    const q = t + .22 + I.voz("acertou", t + .22, 1.15, .3); I.torcida(q - .3, 3.4, .55);
-    const x = batucada(I, q, 4, .95); I.surdo(x, 1.1, 66, .8); I.prato(x, 1); I.agogo(x, true, 1); return x - t + 1;
-  },
-  errou(I, t) { I.buzina(t, .32, .8); const d = I.voz("errou", t + .34, 1.1, .1, .5); I.surdo(t + .34 + d, .9, 66, .5); I.cuica(t + .42 + d, .6, [[0, 520], [.3, 560], [1, 260]], .7); return 1.2 + d; },
+  // o Paraquedista acertou a palavra: sininho, o menino grita e a torcida vibra (sem bateria)
+  acertou(I, t) { I.agogo(t, true, .9); I.agogo(t + .12, true, 1.1); const d = I.voz("acertou", t + .4, 1.3, 0, .5); I.torcida(t + .3 + d, 2.2, .7); return d + 2.6; },
+  errou(I, t) { I.buzina(t, .5, .9); return .55 + I.voz("errou", t + .55, 1.3) + .4; },
   // injustiça: "Que deselegante!", a cuíca chora e o surdo cai
   casa(I, t) {
     I.surdo(t, .9, 70, .6);
-    const q = t + .3 + I.voz("casa", t + .3, 1.1, -.18);
+    const q = t + .3 + I.voz("casa", t + .3, 1.35, -.18);
     I.cuica(q, .5, [[0, 700], [.3, 760], [1, 470]], .9); I.cuica(q + .56, 1.0, [[0, 600], [.2, 640], [.6, 400], [1, 250]], .95);
     [0, .1, .17, .22].forEach((x, i) => I.caixa(q + 1.6 + x, .4 - i * .07)); I.surdo(q + 1.86, .8, 62, .6);
     return q - t + 2.5;
@@ -161,19 +156,15 @@ const ARRANJOS = {
   // a casa venceu: "É TETRA!" com torcida e bateria
   tetra(I, t) {
     I.apito(t, .12); I.apito(t + .17, .2); I.torcida(t + .2, 6.4, .6); const f = t + .45;
-    I.surdo(f, 1.1, 70, .5); const x = batucada(I, f, 6, .85); I.voz("tetra", f, 1.35, 0, .28);
+    I.surdo(f, 1.1, 70, .5); const x = batucada(I, f, 6, .85); I.voz("tetra", f, 1.5, 0, .28);
     I.surdo(x, 1.1, 66, .8); I.prato(x, 1); I.agogo(x, true, 1); return x - t + 1.2;
   },
-  // os penetras venceram: risada de vilão caindo no samba
-  vilao(I, t) {
-    I.surdo(t, 1.1, 58, 1); I.prato(t, .7); const d = I.voz("vilao", t + .2, 1.1, .3, .5);
-    [.9, 1.8, 2.7].forEach(b => d > 1 && I.surdo(t + b, .8, 60, .6)); const q = t + Math.max(.5, d - .75);
-    I.cuica(q, .5, [[0, 380], [.5, 900], [1, 520]], .8); const x = batucada(I, q, 3, .9); I.surdo(x, 1.1, 62, .8); I.prato(x, 1); return x - t + 1;
-  },
-  vixe(I, t) { I.triangulo(t, .9); I.triangulo(t + .16, .7); const d = I.voz("vixe", t + .3, 1.1); I.tamborim(t + .4 + d); I.tamborim(t + .52 + d); I.surdo(t + .7 + d, .7, 78, .4); return 1.3 + d; },
-  barraco(I, t) { const d = I.voz("barraco", t + .05, 1.15); I.quebra(t + .1 + d, 1); I.surdo(t + .1 + d, 1, 66, .6); I.quebra(t + .55 + d, .6); [0, .08, .16, .24, .32].forEach((x, i) => I.caixa(t + .75 + d + x, .5 + i * .1)); I.prato(t + 1.2 + d, .9); return 2.4 + d; },
+  // os penetras venceram: um baque grave e a risada do vilão (sem samba)
+  vilao(I, t) { I.surdo(t, 1.1, 52, 1.6); I.vento(t, .5, .4); return I.voz("vilao", t + .55, 1.35) + 1; },
+  vixe: (I, t) => I.voz("vixe", t, 1.2) + .3,
+  barraco: (I, t) => I.voz("barraco", t, 1.3) + .3,
   // ba-dum-tss
-  pave(I, t) { const d = I.voz("pave", t, 1.1); I.caixa(t + d + .02, .9); I.surdo(t + d + .2, 1, 88, .3); I.prato(t + d + .42, 1.1); I.caixa(t + d + .42, .6); return d + 1.7; },
+  pave(I, t) { const d = I.voz("pave", t, 1.35); I.caixa(t + d + .02, .9); I.surdo(t + d + .2, 1, 88, .3); I.prato(t + d + .42, 1.1); I.caixa(t + d + .42, .6); return d + 1.7; },
 };
 
 const Som = {
