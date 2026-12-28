@@ -121,7 +121,7 @@ BR1: Açaí (fruta), Bacuri, Tucumã, Pupunha
 MU2: Kiwi, Pitaya, Carambola, Lichia
 AM1: Laranja, Mexerica, Limão, Lima
 AM1: Banana, Banana-da-terra, Banana-maçã, Banana-ouro
-AM2: Manga, Mamão, Pêssego, Caqui, Nectarina
+AM2: Manga, Mamão, Pêssego, Caqui
 AM1: Melancia, Melão, Abóbora
 AM1: Morango, Cereja, Amora
 AM1: Uva, Jabuticaba, Azeitona
@@ -129,7 +129,7 @@ AM2: Maçã, Pera, Goiaba, Marmelo
 AM1: Abacate, Coco, Cacau
 AM1: Alface, Rúcula, Agrião, Couve, Espinafre, Repolho roxo
 AM2: Cenoura, Beterraba, Rabanete, Nabo, Mandioquinha
-AM2: Brócolis, Couve-flor, Repolho, Couve-de-bruxelas
+AM2: Brócolis, Couve-flor, Repolho
 AM1: Batata, Mandioca, Inhame, Batata-doce, Cará
 AM1: Tomate, Pimentão, Berinjela, Jiló
 AM1: Cebola, Alho, Cebolinha
@@ -151,7 +151,7 @@ BR1: Cachaça, Vodca, Uísque, Rum, Tequila
 MU2: Mojito, Margarita, Piña colada, Martini
 AM1: Café, Chá, Cappuccino, Chocolate quente, Café com leite
 AM2: Cerveja, Chope, Vinho, Champanhe, Sidra
-AM2: Água de coco, Água com gás, Água tônica, Gatorade, Soro caseiro
+AM2: Água de coco, Água com gás, Água tônica, Gatorade
 AM1: Suco de laranja, Suco de uva, Suco de maracujá, Limonada, Suco de abacaxi
 AM1: Vitamina de banana, Milk-shake, Achocolatado, Iogurte de beber
 AM2: Energético, Refrigerante, Suco de caixinha, Suco em pó
@@ -195,11 +195,11 @@ AM1: Coruja, Morcego, Corvo, Vaga-lume
 AM1: Pombo, Pardal, Canário, Andorinha, Rolinha
 AM1: Jacaré, Crocodilo, Lagarto, Iguana, Camaleão
 AM2: Cobra, Minhoca, Lagartixa, Lesma, Sanguessuga
-AM3: Sapo, Rã, Perereca, Girino, Salamandra
+AM3: Sapo, Rã, Perereca, Girino
 AM1: Tartaruga, Jabuti, Caracol, Tatu, Cágado
 AM1: Tubarão, Baleia, Golfinho, Orca, Arraia
 AM2: Polvo, Lula, Água-viva, Estrela-do-mar, Ouriço-do-mar
-AM2: Abelha, Vespa, Marimbondo, Besouro, Mamangava
+AM2: Abelha, Vespa, Marimbondo, Besouro
 AM1: Formiga, Cupim de madeira, Saúva, Tanajura
 AM2: Barata, Grilo, Gafanhoto, Louva-a-deus, Traça
 AM1: Pernilongo, Mosca, Borrachudo, Mosquito da dengue
@@ -207,7 +207,7 @@ AM2: Borboleta, Mariposa, Libélula, Joaninha, Bicho-da-seda
 AM2: Aranha, Escorpião, Centopeia, Carrapato, Lacraia
 AM1: Rato, Gambá, Esquilo, Ratazana, Camundongo
 AM1: Flamingo, Garça, Cisne, Pavão
-AM1: Pulga, Piolho, Percevejo, Ácaro
+AM1: Pulga, Piolho, Percevejo
 AM1: Poodle, Pinscher, Vira-lata, Salsicha basset, Pitbull
 AM1: Veado, Rena, Cabrito
 AM3: Caranguejo-eremita, Camarão de aquário, Peixe-palhaço, Cavalo-marinho
@@ -216,7 +216,7 @@ AM3: Caranguejo-eremita, Camarão de aquário, Peixe-palhaço, Cavalo-marinho
   casa: { nome: "Coisas de casa", texto: `
 BR1: Garrafa térmica, Jarra, Filtro de barro, Moringa
 AM1: Sofá, Poltrona, Puff, Cadeira de balanço, Sofá-cama
-AM1: Cama, Rede, Colchão, Beliche, Berço, Berço portátil
+AM1: Cama, Rede, Colchão, Beliche, Berço
 AM1: Mesa, Escrivaninha, Bancada, Balcão, Mesinha de centro
 AM1: Cadeira, Banquinho, Banco de praça, Cadeira de praia, Cadeira de plástico
 AM1: Geladeira, Freezer, Frigobar, Isopor, Cervejeira
@@ -228,7 +228,7 @@ AM1: Copo, Xícara, Caneca, Taça, Copo descartável
 AM1: Panela, Frigideira, Panela de pressão, Caldeirão, Leiteira
 AM1: Vassoura, Rodo, Esfregão, Pá de lixo, Aspirador de pó, Mop
 AM2: Detergente, Sabão em pó, Água sanitária, Amaciante, Desinfetante, Lustra-móveis
-AM1: Travesseiro, Almofada, Bicho de pelúcia, Protetor de pescoço
+AM1: Travesseiro, Almofada, Bicho de pelúcia
 AM1: Lençol, Cobertor, Edredom, Manta, Fronha
 AM1: Toalha de banho, Toalha de mesa, Pano de prato, Pano de chão, Toalha de rosto
 AM2: Cortina, Persiana, Toldo
@@ -263,7 +263,7 @@ AM1: Vaso de planta, Jarro de flores, Suculenta, Samambaia, Flor de plástico
 AM1: Controle remoto, Controle de videogame, Controle do portão
 AM1: Durex, Fita crepe, Fita isolante, Cola
 AM1: Martelo, Marreta, Machado, Alicate, Picareta
-AM3: Prego, Parafuso, Tachinha, Alfinete, Rebite
+AM3: Prego, Parafuso, Tachinha, Alfinete
 AM2: Chave de fenda, Furadeira, Chave inglesa, Serrote
 AM2: Agulha, Linha, Botão, Zíper, Velcro
 AM1: Piscina de plástico, Boia, Mangueira de jardim, Bomba de encher, Prancha de piscina
@@ -280,16 +280,16 @@ AM1: Vestido, Macacão, Camisola, Jardineira, Vestido longo
 AM1: Tênis, Chuteira, Sapato social, Bota, Mocassim
 AM1: Salto alto, Sapatilha, Plataforma, Tamanco
 AM1: Boné, Chapéu de palha, Gorro, Boina, Viseira, Bandana
-AM2: Óculos de sol, Óculos de grau, Lente de contato, Óculos de natação, Monóculo
+AM2: Óculos de sol, Óculos de grau, Lente de contato, Óculos de natação
 AM1: Brinco, Colar, Pulseira, Anel, Piercing, Tornozeleira
 AM1: Relógio de pulso, Relógio digital, Pulseira de corrida
 AM1: Mochila, Bolsa, Pochete, Mala, Sacola, Necessaire
-AM1: Carteira, Porta-moedas, Cofrinho, Porta-cartão, Clipe de dinheiro
+AM1: Carteira, Porta-moedas, Cofrinho, Porta-cartão
 AM2: Cinto, Suspensório, Gravata, Gravata-borboleta, Fivela
-AM2: Meia, Luva, Cachecol, Meia-calça, Polaina
+AM2: Meia, Luva, Cachecol, Meia-calça
 AM1: Casaco, Jaqueta, Paletó, Colete, Blusa de frio
 AM1: Capa de chuva, Guarda-chuva, Bota de borracha, Sombrinha
-AM1: Pijama, Roupão, Camisa velha de dormir, Robe
+AM1: Pijama, Roupão, Ceroula, Robe
 AM1: Batom, Gloss, Lápis de olho, Rímel, Blush, Sombra de olho
 AM1: Esmalte, Acetona, Lixa de unha, Unha postiça
 AM1: Perfume, Desodorante, Colônia, Talco, Água de cheiro
@@ -307,7 +307,7 @@ BR1: Fazenda, Sítio, Chácara, Haras
 BR2: Floresta, Mangue, Cerrado, Caatinga
 MU1: Castelo, Palácio, Mansão, Torre
 MU1: Deserto, Dunas, Polo Norte, Safári
-AM1: Praia, Piscina, Cachoeira, Lagoa, Rio, Represa para nadar
+AM1: Praia, Piscina, Cachoeira, Lagoa, Rio
 AM1: Supermercado, Feira livre, Padaria, Mercadinho, Açougue, Hortifrúti
 AM1: Escola, Faculdade, Creche, Cursinho, Autoescola
 AM1: Hospital, Posto de saúde, Farmácia, Laboratório, Clínica
@@ -331,7 +331,7 @@ AM1: Posto de gasolina, Borracharia, Oficina mecânica, Lava-jato
 AM1: Delegacia, Fórum, Prefeitura, Cartório
 AM2: Ponte, Viaduto, Túnel, Passarela, Pinguela
 AM1: Balada, Barzinho, Karaokê, Boteco
-AM1: Escritório, Sala de reunião, Trabalhar de casa
+AM1: Escritório, Sala de reunião, Consultório
 AM2: Caverna, Mina, Porão, Gruta
 AM1: Sala de espera, Fila do banco, Recepção
 ` },
@@ -395,7 +395,6 @@ AM1: Padrinho, Madrinha, Daminha, Pajem
 AM1: Noivo, Noiva, Celebrante
 AM1: DJ, Banda ao vivo, Caixinha de som, Karaokê em casa
 AM1: Discurso, Brinde, Parabéns pra você, Agradecimento
-AM1: Penetra, Convidado atrasado, Convidado de honra
 ` },
 
   familia: { nome: "Família e pessoas", texto: `
@@ -406,14 +405,9 @@ AM1: Irmão, Primo, Melhor amigo, Vizinho, Meio-irmão
 AM1: Filho único, Caçula, Irmão mais velho, Filho do meio
 AM1: Bebê, Criança, Adolescente, Recém-nascido
 AM1: Gêmeos, Trigêmeos, Sósia, Clone
-AM1: Namorado, Ficante, Marido, Noivo enrolado
+AM1: Namorado, Ficante, Marido, Pretendente
 AM1: Ex-namorado, Amor platônico, Paixão de infância
-AM1: Tia fofoqueira, Vizinha fofoqueira, Porteiro que sabe de tudo
 AM2: Babá, Professora do maternal, Empregada doméstica, Avó coruja
-AM1: Pessoa mão de vaca, Pessoa gastadeira, Pessoa caloteira
-AM1: Pessoa dorminhoca, Pessoa preguiçosa, Pessoa atrasada
-AM1: Pessoa ciumenta, Pessoa invejosa, Pessoa carente
-AM1: Pessoa tagarela, Pessoa fofoqueira, Pessoa mentirosa
 AM1: Colega de trabalho, Chefe, Estagiário, Cliente
 AM1: Líder de grupo, Capitão de time, Síndico, Presidente
 AM1: Apelido, Sobrenome, Nome composto, Assinatura
@@ -430,12 +424,12 @@ AM1: Pedreiro, Pintor de parede, Encanador, Eletricista, Marceneiro, Serralheiro
 AM1: Motorista de ônibus, Taxista, Motorista de aplicativo, Caminhoneiro
 AM1: Cozinheiro, Padeiro, Confeiteiro, Churrasqueiro, Pizzaiolo
 AM1: Garçom, Dono do bar, Atendente de lanchonete, Balconista
-AM1: Cabeleireiro, Barbeiro, Maquiador, Tatuador, Manicure de salão
+AM1: Cabeleireiro, Barbeiro, Maquiador, Tatuador
 AM1: Cantor, Ator, Dançarino, Humorista, Compositor
 AM1: Jornalista, Fotógrafo, Radialista, Apresentador de TV, Repórter
 AM1: Youtuber, Blogueira, Influenciador, Tiktoker
-AM2: Programador, Hacker, Técnico de informática, Rapaz da internet
-AM3: Engenheiro, Arquiteto, Mestre de obras, Decorador, Topógrafo
+AM2: Programador, Hacker, Técnico de informática, Analista de sistemas
+AM3: Engenheiro, Arquiteto, Mestre de obras, Decorador
 AM1: Piloto de avião, Comissário de bordo, Astronauta, Paraquedista profissional
 AM2: Agricultor, Vaqueiro, Pescador, Jardineiro, Apicultor
 AM2: Psicólogo, Terapeuta, Coach, Conselheiro amoroso
@@ -636,8 +630,8 @@ MU2: Tango argentino, Flamenco, Dança do ventre, Balé russo
 MU3: Harpa celta, Gaita de foles, Castanholas, Cítara
 MU2: K-pop, Reggaeton, Country, Hip hop
 AM2: Violão, Guitarra, Cavaquinho, Viola caipira, Banjo
-AM1: Piano, Teclado, Sanfona, Órgão, Órgão de igreja
-AM1: Bateria, Tambor, Bongô, Caixa de fósforo batucada, Pandeirola
+AM1: Piano, Teclado, Sanfona, Órgão
+AM1: Bateria, Tambor, Bongô
 AM2: Flauta, Saxofone, Trompete, Gaita, Clarinete, Trombone
 AM3: Violino, Violoncelo, Harpa, Contrabaixo
 AM2: Triângulo, Chocalho, Agogô, Reco-reco
@@ -674,7 +668,6 @@ AM1: Alexa, Siri, GPS, Waze
 AM1: Stories, Live, Reels, Status do WhatsApp
 AM1: Curtida, Comentário, Compartilhamento, Seguidor
 AM1: Capinha, Película, Suporte de celular
-AM1: Internet caindo, Celular sem bateria, Celular travando
 AM1: Câmera fotográfica, Câmera do computador, Filmadora, Câmera de segurança
 ` },
 
@@ -706,7 +699,7 @@ BR1: Enem, Vestibular, Concurso público, Prova da autoescola
 BR1: Salário, Décimo terceiro, Férias, Vale-refeição
 AM1: Lápis, Caneta, Lapiseira, Giz de cera, Canetinha, Marca-texto
 AM1: Borracha, Branquinho, Apontador
-AM1: Caderno, Agenda, Livro, Bloco de notas, Fichário, Diário de classe
+AM1: Caderno, Agenda, Livro, Bloco de notas, Fichário
 AM3: Régua, Esquadro, Transferidor, Fita métrica
 AM1: Tesoura, Estilete, Grampeador, Furador
 AM1: Lousa, Quadro branco, Cartaz, Mural
@@ -723,8 +716,7 @@ AM1: Crachá, Uniforme da firma, Cartão de ponto
 AM1: Dicionário, Atlas, Gibi, Revista, Jornal
 AM1: Calculadora, Ábaco, Tabuada, Planilha
 AM1: Formatura da escola, Feira de ciências, Festa da escola, Olimpíada de matemática
-AM1: Merenda, Cantina, Lanche de casa, Bandejão
-AM1: Primeiro dia de aula, Último dia de aula, Reunião de pais, Dia de prova
+AM1: Merenda, Cantina, Refeitório, Bandejão
 ` },
 
   natureza: { nome: "Natureza e clima", texto: `
@@ -748,7 +740,6 @@ AM3: Marte, Júpiter, Saturno, Vênus
 AM2: Cometa, Meteoro, Satélite, Disco voador
 AM1: Fogo, Fumaça, Brasa, Cinza, Faísca
 AM1: Nuvem, Neblina, Orvalho, Vapor
-AM1: Água, Gelo derretido, Água da chuva
 AM1: Ninho, Colmeia, Toca, Formigueiro, Teia
 AM2: Concha do mar, Pérola, Coral marinho, Alga
 AM1: Grama, Mato, Trevo, Capim
@@ -784,47 +775,59 @@ AM2: Massagem, Fisioterapia, Acupuntura, Quiropraxia
 AM1: Consulta médica, Consulta no dentista, Exame de vista, Raio X
 ` },
 
-  vida: { nome: "Ações e situações", texto: `
+  vida: { nome: "Ações", texto: `
 AM1: Dormir, Cochilar, Sonhar, Descansar
-AM1: Beijo, Abraço, Cafuné, Aperto de mão
-AM1: Rir, Sorrir, Gargalhar, Chorar de rir, Dar risadinha
+AM1: Beijo, Abraço, Cafuné, Cumprimento
+AM1: Rir, Sorrir, Gargalhar, Chorar
 AM1: Gritar, Cochichar, Cantar, Assobiar
 AM1: Correr, Andar, Pular, Engatinhar, Rastejar
-AM1: Cozinhar, Lavar louça, Pôr a mesa, Fazer mercado
-AM1: Varrer, Passar pano, Lavar banheiro, Tirar pó
-AM1: Tomar banho, Lavar o cabelo, Escovar os dentes, Fazer a barba
-AM1: Perder a chave, Perder o celular, Esquecer a carteira
-AM1: Perder o ônibus, Perder o voo, Chegar atrasado
-AM1: Cair da escada, Escorregar na casca de banana, Tropeçar na rua
-AM1: Pisar no cocô, Pisar no chiclete, Pisar no Lego
-AM1: Queimar a comida, Derrubar o prato, Salgar a comida
-AM1: Fila do supermercado, Fila do banheiro, Fila do pão
-AM1: Primeiro beijo, Primeiro encontro, Pedido de namoro
-AM1: Pedido de casamento, Declaração de amor, Carta de amor
-AM1: Mudança de casa, Reforma, Faxina geral
-AM1: Falta de luz, Falta de água, Falta de internet
-AM1: Fofoca, Segredo, Mentira, Boato, Notícia falsa
-AM1: Pegadinha, Piada, Trote, Piada de tiozão
+AM1: Fofoca, Segredo, Mentira, Boato
+AM1: Pegadinha, Piada, Trote, Zoeira
 AM1: Ressaca, Enjoo, Tontura
-AM1: Dieta, Jejum, Reeducação alimentar
-AM1: Viagem de avião, Viagem de carro, Excursão de ônibus, Cruzeiro (viagem)
-AM1: Tirar foto, Gravar vídeo, Fazer selfie
-AM1: Dançar, Rebolar, Fazer passinho, Sapatear
-AM1: Comprar pela internet, Comprar fiado, Comprar parcelado, Pechinchar
+AM1: Dieta, Jejum, Regime
 AM1: Nadar, Boiar, Mergulhar
-AM1: Visita surpresa, Visita que não vai embora, Visita da sogra
 AM1: Cantada, Elogio, Indireta, Paquera
-AM1: Acordar cedo, Acordar atrasado, Virar a noite
-AM1: Entrar na água fria, Tomar banho gelado, Tomar chuva
-AM1: Cortar o cabelo, Pintar o cabelo, Cortar a franja em casa
-AM1: Dirigir, Estacionar, Fazer baliza, Pedir carona
 AM1: Espirrar, Tossir, Bocejar, Soluçar
 AM1: Bronca, Castigo, Sermão
-AM1: Assistir filme, Maratonar série, Ver novela, Ouvir música, Ler um livro
-AM1: Fazer aniversário, Soprar velinha, Abrir presente, Cortar o bolo, Encher balão
-AM1: Perder dinheiro, Achar dinheiro, Emprestar dinheiro, Guardar dinheiro, Ganhar dinheiro
-AM1: Bater o dedinho na quina, Morder a língua, Cortar o dedo, Queimar a língua
-AM1: Aprender a dirigir, Aprender a nadar, Aprender a andar de bicicleta, Aprender a cozinhar
+AM1: Mudança, Reforma, Faxina
+AM1: Varrer, Lavar, Esfregar, Enxaguar
+AM1: Cozinhar, Assar, Fritar, Temperar
+AM1: Pentear, Escovar, Barbear, Maquiar
+AM1: Fotografar, Filmar, Gravar, Desenhar
+AM1: Dançar, Rebolar, Sambar, Sapatear
+AM1: Dirigir, Estacionar, Buzinar, Frear
+AM1: Comprar, Vender, Trocar, Pechinchar
+AM1: Viajar, Passear, Acampar, Navegar
+AM1: Casar, Noivar, Namorar, Paquerar
+AM1: Prometer, Jurar, Apostar, Combinar
+AM1: Escrever, Digitar, Rabiscar, Assinar
+AM1: Ler, Estudar, Decorar, Pesquisar
+AM1: Costurar, Bordar, Tricotar, Remendar
+AM1: Plantar, Regar, Colher, Podar
+AM1: Cavar, Furar, Enterrar, Escavar
+AM1: Empurrar, Puxar, Arrastar, Carregar
+AM1: Jogar, Arremessar, Chutar, Rebater
+AM1: Abrir, Fechar, Trancar, Destrancar
+AM1: Subir, Descer, Escalar, Escorregar
+AM1: Comer, Mastigar, Engolir, Lamber
+AM1: Soprar, Sugar, Respirar, Suspirar
+AM1: Cortar, Rasgar, Quebrar, Amassar
+AM1: Colar, Grudar, Amarrar, Prender
+AM1: Pintar, Colorir, Contornar, Apagar
+AM1: Ensinar, Explicar, Treinar, Corrigir
+AM1: Perguntar, Responder, Conversar, Discutir
+AM1: Elogiar, Criticar, Xingar, Reclamar
+AM1: Esconder, Procurar, Achar, Perder
+AM1: Ganhar, Vencer, Empatar, Desistir
+AM1: Emprestar, Doar, Devolver, Roubar
+AM1: Esperar, Atrasar, Adiar, Cancelar
+AM1: Acordar, Levantar, Espreguiçar, Madrugar
+AM1: Lembrar, Esquecer, Imaginar, Adivinhar
+AM1: Cair, Tropeçar, Desequilibrar, Rolar
+AM1: Queimar, Derreter, Ferver, Congelar
+AM1: Acenar, Cumprimentar, Despedir, Abraçar
+AM1: Brigar, Lutar, Defender, Atacar
+AM1: Construir, Montar, Consertar, Demolir
 ` },
 
   ideias: { nome: "Sentimentos e ideias", texto: `
@@ -837,24 +840,21 @@ AM1: Raiva, Ódio, Irritação, Impaciência, Ranço
 AM1: Medo, Susto, Pânico, Ansiedade, Fobia
 AM1: Tristeza, Saudade, Solidão, Mágoa
 AM1: Alegria, Felicidade, Empolgação, Alívio, Orgulho
-AM1: Vergonha, Timidez, Mico em público, Arrependimento
+AM1: Vergonha, Timidez, Constrangimento, Arrependimento
 AM1: Ciúme, Inveja, Desconfiança
 AM1: Fome, Sede, Gula
-AM1: Preguiça de segunda-feira, Tédio, Cansaço
 AM1: Sorte, Azar, Destino, Coincidência
 AM1: Coragem, Ousadia, Teimosia, Determinação
 AM1: Infância, Adolescência, Vida adulta, Terceira idade
 AM1: Passado, Futuro, Hoje em dia, Para sempre
-AM1: Sonho bom, Pesadelo, Sonho repetido
 AM1: Céu, Paraíso, Inferno
 AM1: Anjo, Fada, Gênio da lâmpada, Duende
 AM1: Bruxa, Feiticeiro, Vidente, Cartomante
 AM1: Fantasma, Zumbi, Múmia, Caveira
 AM2: Sereia, Unicórnio, Cavalo de asas
 AM1: Signo, Tarô, Horóscopo, Mapa astral
-AM1: Gato preto, Espelho quebrado, Passar debaixo da escada
 AM1: Promessa, Juramento, Aposta, Promessa de Ano-Novo
-AM1: Herança, Prêmio da loteria, Tesouro, Salário extra
+AM1: Herança, Prêmio da loteria, Tesouro, Fortuna
 AM1: Tempo livre, Aposentadoria, Férias prolongadas
 AM1: Milagre, Mágica, Coincidência incrível
 ` },
@@ -868,7 +868,7 @@ MU3: Disneylândia Paris, Legoland, Six Flags, Europa-Park
 MU1: Dólar, Euro, Libra esterlina, Peso argentino, Iene
 MU2: Passaporte europeu, Visto americano, Green card, Alfândega
 AM1: Mala extraviada, Mala de mão, Mochilão
-AM2: Mapa, Bússola, Globo terrestre, Placa de estrada, GPS do carro
+AM2: Mapa, Bússola, Globo terrestre, Placa de estrada
 AM1: Barraca de camping, Saco de dormir, Fogueira, Colchão inflável
 AM1: Lembrança de viagem, Ímã de geladeira, Cartão-postal, Chaveiro
 AM1: Guia turístico, Turista, Mochileiro, Agente de viagem
